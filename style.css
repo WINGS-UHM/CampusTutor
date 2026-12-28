@@ -107,8 +107,8 @@ main, footer { width: min(1040px, 88%); margin-inline: auto }
 h1, h2 { font-family: var(--head); text-wrap: balance }
 h1 { font-size: clamp(60px, 6.05vw, 79px); font-weight: 700; line-height: 1.07; letter-spacing: -.039em }
 #overview p { font-size: 17px; line-height: 1.7; margin-top: 21px; max-width: 475px }
-.landscape { display: block; width: 100%; height: auto; filter: contrast(1.035) }
-[data-theme=dark] .landscape { filter: contrast(1.045) invert(1) hue-rotate(180deg) saturate(.8) brightness(1.12); mix-blend-mode: screen }
+.landscape { display: block; width: 100%; height: auto }
+[data-theme=dark] .landscape { filter: drop-shadow(0 .5px .4px #f5ecd6ad) }
 .links { gap: 26px; margin-top: 28px; flex-wrap: wrap }
 .links a { font-size: 14.5px; line-height: 1.4; font-weight: 600; gap: 8px; min-height: 44px }
 .links svg, footer svg { stroke-width: 2 }
