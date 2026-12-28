@@ -17,6 +17,16 @@
   <script>
     try {
       if (localStorage.getItem('ct-site-theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+      const lang = localStorage.getItem('ct-site-lang')
+      if (['zh', 'zh-Hant', 'ja', 'ko', 'es', 'fr'].includes(lang)) {
+        const page = document.documentElement
+        page.dataset.restoreLang = lang
+        const link = document.createElement('link')
+        link.rel = 'modulepreload'
+        link.href = '../locales/' + lang + '.js'
+        document.head.append(link)
+        setTimeout(() => delete page.dataset.restoreLang, 1200)
+      }
     } catch {}
   </script>
   <link rel="stylesheet" href="../style.css">

@@ -4,7 +4,8 @@ const language = document.querySelector('.language')
 const languageTrigger = document.querySelector('#language-trigger')
 const languageMenu = document.querySelector('#language-menu')
 const languages = [...languageMenu.querySelectorAll('[role="menuitemradio"]')]
-// English lives in the static pages. Load one local translation only when requested.
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+// English lives in the static pages. Keep their original markup for switching back.
 const originals = new Map()
 for (const element of document.querySelectorAll('[data-i18n],[data-label],[data-alt]')) {
   const {i18n, label, alt} = element.dataset
@@ -17,6 +18,7 @@ for (const element of document.querySelectorAll('[data-i18n],[data-label],[data-
 }
 let messages = {}
 let requestedLanguage
+let languageTransition
 function remember(key, value) {
   try { localStorage.setItem('ct-site-' + key, value) } catch {}
 }
@@ -29,38 +31,101 @@ function labelTheme() {
   document.querySelector('[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--paper').trim()
 }
 
-async function setLanguage(lang) {
-  if (!languages.some(option => option.lang === lang)) return
-  requestedLanguage = lang
-  if (lang === root.lang) return
-  let translation
-  try {
-    translation = lang === 'en' ? {} : (await import('./locales/' + lang + '.js')).default
-  } catch {
-    // The current page remains usable even if a language file is unavailable.
-    if (lang === requestedLanguage) openLanguages(languages.find(option => option.lang === lang))
-    return
+// Let the browser cache the small language modules while the menu is in use.
+const loadLanguage = lang => import('./locales/' + lang + '.js')
+function warmLanguages() {
+  language.removeEventListener('pointerenter', warmLanguages)
+  language.removeEventListener('focusin', warmLanguages)
+  if (navigator.connection?.saveData) return
+  for (const {lang} of languages) {
+    if (lang !== 'en' && lang !== root.lang) loadLanguage(lang).catch(() => {})
   }
-  if (lang !== requestedLanguage) return
+}
+language.addEventListener('pointerenter', warmLanguages)
+language.addEventListener('focusin', warmLanguages)
+
+// Track the block near the top of the reading area, even after scrolling past a deep link.
+function readingPosition() {
+  const top = document.querySelector('header').offsetHeight
+  if (scrollY < 24) return
+  const blocks = document.querySelectorAll('main h1, main h2, main p, .manual li, .choices li, .picker, .showcase, .large-art')
+  let closest
+  for (const block of blocks) {
+    const rect = block.getBoundingClientRect()
+    if (rect.bottom <= top || rect.top >= innerHeight) continue
+    const distance = Math.abs(rect.top - (top + 48))
+    if (!closest || distance < closest.distance) closest = {block, y:rect.top, distance}
+  }
+  return closest
+}
+
+function applyLanguage(lang, translation, restoring) {
+  const position = !restoring && readingPosition()
   messages = translation
   for (const [element, {key, attribute, english}] of originals) {
     const value = messages[key] ?? english
     if (attribute) element.setAttribute(attribute, value)
-    else element.innerHTML = value
+    else if (english.includes('<') || value.includes('<')) element.innerHTML = value
+    else element.textContent = value
   }
   root.lang = lang
-  remember('lang', lang)
+  delete root.dataset.restoreLang
+  if (!restoring) remember('lang', lang)
   for (const option of languages) option.setAttribute('aria-checked', String(option.lang === lang))
   if (!document.body.classList.contains('landing')) {
     document.title = document.querySelector('nav [aria-current]').textContent + ' · Campus Tutor'
   }
   labelTheme()
   language.dispatchEvent(new Event('change'))
+  if (position) {
+    const delta = position.block.getBoundingClientRect().top - position.y
+    if (Math.abs(delta) > 1) window.scrollBy({top:delta, behavior:'instant'})
+  } else if (restoring && location.hash) {
+    document.querySelector('.manual h2:target')?.scrollIntoView({behavior:'instant'})
+  }
+}
+
+async function setLanguage(lang, restoring = false) {
+  const option = languages.find(item => item.lang === lang)
+  if (!option) return
+  requestedLanguage = lang
+  languageTransition?.skipTransition()
+  languageTrigger.removeAttribute('aria-busy')
+  if (lang === root.lang) {
+    delete root.dataset.restoreLang
+    return
+  }
+  let translation
+  if (!restoring) languageTrigger.setAttribute('aria-busy', 'true')
+  try {
+    translation = lang === 'en' ? {} : (await loadLanguage(lang)).default
+  } catch {
+    if (lang === requestedLanguage) {
+      delete root.dataset.restoreLang
+      if (!restoring && document.activeElement === languageTrigger) openLanguages(option)
+    }
+    return
+  } finally {
+    if (lang === requestedLanguage) languageTrigger.removeAttribute('aria-busy')
+  }
+  if (lang !== requestedLanguage) return
+  if (restoring || reduced.matches) {
+    applyLanguage(lang, translation, restoring)
+    return
+  }
+  if (!document.startViewTransition) {
+    applyLanguage(lang, translation, false)
+    document.querySelector('main').animate?.([{opacity:.78}, {opacity:1}], {duration:140, easing:'ease-out'})
+    return
+  }
+  languageTransition = document.startViewTransition(() => {
+    if (requestedLanguage === lang) applyLanguage(lang, translation, false)
+  })
 }
 
 theme.hidden = language.hidden = false
 labelTheme()
-try { setLanguage(localStorage.getItem('ct-site-lang')) } catch {}
+try { setLanguage(localStorage.getItem('ct-site-lang'), true) } catch {}
 theme.addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
   remember('theme', root.dataset.theme)
@@ -113,7 +178,6 @@ document.addEventListener('focusin', dismissLanguages)
 
 const $ = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
-const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const viewer = $('#viewer')
 const enlarged = viewer.querySelector('img')
 const hero = $('.hero-card')
@@ -168,10 +232,15 @@ if (like) {
   let feedbackTimer
 
   function renderCount() {
-    if (total === undefined) return
-    count.textContent = total < 1000 ? total : new Intl.NumberFormat('en', {notation:'compact'}).format(total)
-    count.hidden = false
-    const description = (messages.totalLikes || 'Total likes') + ' ' + total.toLocaleString(root.lang)
+    if (total !== undefined) {
+      const display = total < 1000 ? String(total) : new Intl.NumberFormat('en', {notation:'compact'}).format(total)
+      if (count.textContent !== display) {
+        count.textContent = display
+        remember('like-count', display)
+      }
+    }
+    if (!count.textContent) return
+    const description = (messages.totalLikes || 'Total likes') + ' ' + (total?.toLocaleString(root.lang) ?? count.textContent)
     if (summary.textContent !== description) summary.textContent = description
   }
   function feedback(error) {
@@ -210,10 +279,8 @@ if (like) {
       total = state.count
       like.setAttribute('aria-pressed', String(state.liked))
       renderCount()
-      if (write) {
-        remember('liked', state.liked)
-        feedback(false)
-      }
+      if (key) remember('liked', state.liked)
+      if (write) feedback(false)
     } catch {
       // Don't invent a total when offline or report success for an unconfirmed write.
       if (write) feedback(true)
@@ -225,7 +292,9 @@ if (like) {
     }
   }
 
-  like.hidden = false
+  // A stationary cursor over the heart during reload isn't a new hover.
+  renderCount()
+  like.addEventListener('pointermove', () => like.classList.add('hoverable'), {once:true})
   like.addEventListener('click', () => sync(like.getAttribute('aria-pressed') === 'true' ? 'DELETE' : 'PUT'))
   language.addEventListener('change', renderCount)
   window.addEventListener('storage', event => {
@@ -450,8 +519,6 @@ if ($('.chapters')) {
     filter()
     title()
     updateOutline()
-    const anchor = document.getElementById(location.hash.slice(1))
-    if (subtitles.includes(anchor)) anchor.scrollIntoView()
   })
   window.addEventListener('hashchange',()=>showChapter(true))
   window.addEventListener('scroll',updateOutline,{passive:true})

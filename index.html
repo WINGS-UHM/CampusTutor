@@ -17,6 +17,16 @@
   <script>
     try {
       if (localStorage.getItem('ct-site-theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+      const lang = localStorage.getItem('ct-site-lang')
+      if (['zh', 'zh-Hant', 'ja', 'ko', 'es', 'fr'].includes(lang)) {
+        const page = document.documentElement
+        page.dataset.restoreLang = lang
+        const link = document.createElement('link')
+        link.rel = 'modulepreload'
+        link.href = './locales/' + lang + '.js'
+        document.head.append(link)
+        setTimeout(() => delete page.dataset.restoreLang, 1200)
+      }
     } catch {}
   </script>
   <link rel="stylesheet" href="./style.css">
@@ -121,7 +131,7 @@
               <span class="like-art" aria-hidden="true">
                 <span class="heart-left"></span><span class="heart-right"></span>
               </span>
-              <span class="like-count" aria-hidden="true" hidden></span>
+              <span class="like-count" aria-hidden="true"></span>
               <span class="like-feedback" aria-hidden="true">
                 <span class="liked"><span data-i18n="liked">Liked!</span></span>
                 <span class="unliked"><span data-i18n="unliked">Like removed</span></span>
@@ -129,6 +139,20 @@
               </span>
             </button>
             <span class="sr-only" id="like-summary" role="status"></span>
+            <script>
+              // Paint the last confirmed reaction before the deferred script or network responds.
+              {
+                const heart = document.querySelector('.like-button')
+                try {
+                  if (localStorage.getItem('ct-site-like-id') && localStorage.getItem('ct-site-liked') === 'true') {
+                    heart.setAttribute('aria-pressed', 'true')
+                  }
+                  const previous = localStorage.getItem('ct-site-like-count')
+                  if (previous && previous.length <= 6) heart.querySelector('.like-count').textContent = previous
+                } catch {}
+                heart.hidden = false
+              }
+            </script>
           </div>
         </div>
         <div class="showcase">

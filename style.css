@@ -40,6 +40,14 @@
 * { box-sizing: border-box }
 body, h1, h2, h3, p, figure { margin: 0 }
 [hidden], .symbols, [data-theme=dark] .sun, :root:not([data-theme=dark]) .moon { display: none }
+/* Keep the brand and artwork visible while the saved translation loads. */
+:root[data-restore-lang] :is(nav,.actions,.welcome,.card-tools,.story-text,.quick-start main,
+  .gallery-heading,.picker,.screen-copy,.contribute main,.sample,footer) { visibility:hidden }
+::view-transition-group(root),::view-transition-old(root),::view-transition-new(root) {
+  animation-duration:160ms;
+  animation-timing-function:ease-in-out;
+  pointer-events:none;
+}
 a, button { color: inherit; text-decoration: none; font: inherit; cursor: pointer }
 button { border: 0; background: none; padding: 0 }
 p { color: var(--body); text-wrap: pretty }
@@ -83,6 +91,7 @@ header {
 .brand img { width: 35px; height: auto }
 [data-theme=dark] .brand img { filter: brightness(1.75) }
 nav, .actions { color: var(--body); font-size: 14px; font-weight: 500; gap: 4px }
+nav { display:grid; grid-template-columns:.9fr 1.12fr .96fr 1.12fr; width:420px; text-align:center }
 nav a { white-space:nowrap }
 :lang(ja) b { margin-inline:.15em }
 nav a, .icon-link { padding: 6px 13px; border-radius: 7px }
@@ -136,7 +145,7 @@ nav a[aria-current] { font-weight: 600 }
   height:36px; padding:0 10px; gap:6px;
   border:1px solid var(--line); border-radius:9px; background:var(--paper);
 }
-#language-trigger span { min-width:26px; font-size:13px; font-weight:550 }
+#language-trigger span { width:26px; font-size:13px; font-weight:550 }
 #language-trigger svg { width:16px; height:16px; stroke-width:2 }
 #language-trigger svg:last-child { width:14px; height:14px; opacity:.7 }
 #language-trigger[aria-expanded=true] { color:var(--ink); background:var(--soft) }
@@ -168,8 +177,20 @@ nav a[aria-current] { font-weight: 600 }
 @media (prefers-reduced-motion:no-preference) {
   #language-trigger, #language-menu button { transition:background-color .15s,color .15s }
   #language-trigger svg:last-child { transition:transform .18s }
+  #language-trigger[aria-busy=true] svg:last-child { animation:await-language .8s .15s alternate infinite }
   #language-menu { animation:open-languages .15s ease-out }
+  @supports (transition-behavior:allow-discrete) {
+    #language-menu {
+      animation:none;
+      transition:opacity .12s ease,transform .14s ease-out,display .14s allow-discrete;
+    }
+    #language-menu[hidden] { opacity:0; transform:translateY(-4px) scale(.97); pointer-events:none }
+    @starting-style {
+      #language-menu { opacity:0; transform:translateY(-4px) scale(.97) }
+    }
+  }
 }
+@keyframes await-language { to { opacity:.2 } }
 @keyframes open-languages {
   from { opacity:0; transform:translateY(-4px) scale(.97) }
 }
@@ -312,7 +333,7 @@ footer a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
   -webkit-tap-highlight-color:transparent;
 }
 .like-art { display:flex; justify-content:center; align-items:center; width:30px }
-.like-count { color:#34373e; font-size:14px; line-height:1; font-weight:600; font-variant-numeric:tabular-nums }
+.like-count { min-width:2ch; color:#34373e; font-size:14px; line-height:1; font-weight:600; font-variant-numeric:tabular-nums }
 .like-button[aria-pressed=true] .like-count { color:#943721 }
 .like-button[aria-busy] { cursor:progress }
 .like-button:not(.failed) .like-error,.like-button.failed :is(.liked,.unliked) { display:none }
@@ -339,11 +360,11 @@ footer a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
 .like-button[aria-pressed=true] .unliked,.like-button[aria-pressed=false] .liked { display:none }
 .like-button.reacting .like-feedback { opacity:1 }
 @media(prefers-reduced-motion:no-preference) {
-  .like-button { transition:background-color .2s,box-shadow .2s }
+  .like-button.reacting { transition:background-color .2s,box-shadow .2s }
   .like-button.reacting .like-feedback { animation:like-pop .4s ease }
-  .like-button:is(:hover,:focus-visible,.reacting) :is(.heart-left,.heart-right) { animation:like-beat .45s ease }
-  .like-button:is(:hover,:focus-visible,.reacting)::before { animation:like-ripple .77s both }
-  .like-button:is(:hover,:focus-visible,.reacting)::after { animation:like-ripple .57s .2s both }
+  .like-button:is(.hoverable:hover,:focus-visible,.reacting) :is(.heart-left,.heart-right) { animation:like-beat .45s ease }
+  .like-button:is(.hoverable:hover,:focus-visible,.reacting)::before { animation:like-ripple .77s both }
+  .like-button:is(.hoverable:hover,:focus-visible,.reacting)::after { animation:like-ripple .57s .2s both }
 }
 @keyframes like-beat {
   0%,50%,100% { transform:rotate(var(--tilt)) }
@@ -563,7 +584,7 @@ footer a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
 @media(max-width:1100px) {
   main,footer { width:91% }
   .bar { padding-inline:4%; grid-template-columns:auto 1fr auto }
-  nav { justify-self:center; gap:0 }
+  nav { justify-self:center; width:min(100% - 24px,405px); gap:0 }
   nav a { padding-inline:10px }
   .hero { gap:5%; grid-template-columns:1.02fr 1fr }
   .story { gap:7% }
@@ -572,10 +593,13 @@ footer a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
   .manual h1 { margin-top:4px }
   .screen { grid-template-columns:31% 1fr; gap:4%; min-height:400px }
 }
+@media(min-width:901px) and (max-width:965px) {
+  nav a { padding-inline:6px; font-size:13px }
+}
 @media(max-width:900px) {
   :root { --top:104px }
   .bar { grid-template-columns:1fr auto; grid-template-rows:58px 46px }
-  nav { grid-row:2; grid-column:1/-1; gap:10px; padding-bottom:8px }
+  nav { grid-row:2; grid-column:1/-1; width:min(100%,442px); gap:10px; padding-bottom:8px }
   .brand { font-size:22px }
   .brand img { width:31px }
   .hero { grid-template-columns:1fr 1fr }
@@ -654,10 +678,11 @@ footer a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
   .brand img { width:29px }
   .actions { gap:0 }
   .github-star { min-width:84px; padding-inline:9px; gap:6px; margin-right:3px; font-size:13px }
+  .github-star:has(#star-count:not([hidden])) [data-i18n=star] { display:none }
   .icon-link { padding:8px }
   .language { margin-left:4px }
   #language-trigger { padding-inline:7px; gap:4px }
-  nav { justify-content:space-between; justify-self:stretch; font-size:13px; gap:0 }
+  nav { width:100%; font-size:13px; gap:0 }
   nav a { padding:7px 8px }
   .quick-start main { width:89% }
 }

@@ -16,7 +16,7 @@ The pages use plain HTML, CSS and JavaScript. No build step or application crede
 
 ## Languages and contributions
 
-English is built into each HTML file. The menu loads only the selected translation from `locales/`. Supported languages are English, Simplified and Traditional Chinese, Japanese, Korean, Spanish and French. Keep the same keys in each translation. The site uses `data-i18n` for formatted text, `data-label` for accessible names and `data-alt` for images. Keep links, chapter IDs and the English labels shown in application screenshots intact.
+English is built into each HTML file. Pages preload the saved language from `locales/`. Hovering over or focusing the language selector prepares the other translations unless the browser requests reduced data use. Supported languages are English, Simplified and Traditional Chinese, Japanese, Korean, Spanish and French. Keep the same keys in each translation. The site uses `data-i18n` for formatted text, `data-label` for accessible names and `data-alt` for images. Keep links, chapter IDs and the English labels shown in application screenshots intact.
 
 1. [Open a website issue](https://github.com/WINGS-UHM/CampusTutor/issues/new) or fork this repository and create a branch.
 2. Update the relevant pages and translations.
@@ -29,7 +29,7 @@ Use synthetic examples. Keep private course materials, student records, credenti
 
 The heart shows a shared total from a standalone Cloudflare Worker and D1 database. The website creates a random browser key on the first vote. D1 stores only its digest and the total. Removing a vote deletes that digest. The Worker uses Cloudflare rate limiting on writes. Clearing browser storage or using another browser creates a new identity. This is a reaction counter, not a count of unique students.
 
-The count refreshes on a vote, when the page becomes visible and every minute while visible. Previous browser-only likes are not uploaded. The Worker has no connection to the teaching service. GitHub stars come separately from the unauthenticated public API for the product repository. The website hides the number when the repository is private.
+On reload, the heart shows the last confirmed state and count from this browser while it checks the latest total. The count also refreshes on a vote, when the page becomes visible and every minute while visible. Previous browser-only likes are not uploaded. The Worker has no connection to the teaching service. GitHub stars come separately from the unauthenticated public API for the product repository. The website hides the number when the repository is private.
 
 ### Run the local likes service
 
