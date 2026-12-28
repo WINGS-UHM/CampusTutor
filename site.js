@@ -27,7 +27,7 @@ function labelTheme() {
   const dark = root.dataset.theme === 'dark'
   const label = dark ? messages.lightMode || 'Switch to light mode' : messages.darkMode || 'Switch to dark mode'
   theme.title = label
-  theme.setAttribute('aria-label', label)
+  theme.setAttribute('aria-checked', String(!dark))
   document.querySelector('[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--paper').trim()
 }
 
@@ -123,8 +123,8 @@ async function setLanguage(lang, restoring = false) {
   })
 }
 
-theme.hidden = language.hidden = false
 labelTheme()
+theme.hidden = language.hidden = false
 try { setLanguage(localStorage.getItem('ct-site-lang'), true) } catch {}
 theme.addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'

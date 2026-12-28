@@ -180,6 +180,7 @@ export default {
   "zoomTutor": "튜터 확대",
   "contactLabel": "GitHub에서 Campus Tutor에 문의",
   "search": "안내서 검색",
+  "lightTheme": "밝은 모드",
   "darkMode": "어두운 모드로 전환",
   "lightMode": "밝은 모드로 전환",
   "collage": "캠퍼스 콜라주",

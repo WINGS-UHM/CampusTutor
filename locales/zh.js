@@ -180,6 +180,7 @@ export default {
   "zoomTutor": "放大课程答疑",
   "contactLabel": "在 GitHub 上联系我们",
   "search": "搜索指南",
+  "lightTheme": "浅色模式",
   "darkMode": "切换到深色模式",
   "lightMode": "切换到浅色模式",
   "collage": "校园拼贴画",

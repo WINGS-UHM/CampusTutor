@@ -180,6 +180,7 @@ export default {
   "zoomTutor": "Ampliar Tutor",
   "contactLabel": "Contactar con Campus Tutor en GitHub",
   "search": "Buscar guías",
+  "lightTheme": "Modo claro",
   "darkMode": "Cambiar al modo oscuro",
   "lightMode": "Cambiar al modo claro",
   "collage": "Collage del campus",

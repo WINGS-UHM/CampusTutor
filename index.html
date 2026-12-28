@@ -70,9 +70,16 @@
           <span data-i18n="star">Star</span>
           <span id="star-count" hidden></span>
         </a>
-        <button class="icon-link" id="theme" hidden>
-          <svg aria-hidden="true" viewBox="0 0 24 24" class="sun"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/></svg>
-          <svg aria-hidden="true" class="moon" viewBox="0 0 24 24"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/></svg>
+        <!-- From Uiverse.io by JustCode14 -->
+        <button type="button" id="theme" class="theme-switch" role="switch" aria-checked="true" aria-label="Light mode" data-label="lightTheme" hidden>
+          <span class="theme-slider" aria-hidden="true">
+            <span class="theme-star"></span>
+            <span class="theme-star"></span>
+            <span class="theme-star"></span>
+            <svg class="theme-cloud" viewBox="0 0 100 100" fill="white">
+              <path d="M0 56Q12 35 29 41C37 25 58 27 63 44C73 40 84 44 86 54Q96 53 100 63V100H0Z"/>
+            </svg>
+          </span>
         </button>
         <div class="language" hidden>
           <button type="button" id="language-trigger" aria-haspopup="menu" aria-controls="language-menu" aria-expanded="false" aria-label="Language, English" data-label="language">
