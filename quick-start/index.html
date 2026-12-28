@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quick start · Campus Tutor</title>
   <meta name="description" content="Quick start guides for joining a class, planning a week, using Tutor, and teaching a section.">
@@ -16,14 +17,13 @@
   <script>
     try {
       if (localStorage.getItem('ct-site-theme') === 'dark') document.documentElement.dataset.theme = 'dark'
-      if (localStorage.getItem('ct-site-lang') === 'zh') document.documentElement.lang = 'zh'
     } catch {}
   </script>
   <link rel="stylesheet" href="../style.css">
   <script src="../site.js" defer></script>
 </head>
 <body id="top" class="quick-start">
-  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh">跳到正文</span></a>
+  <a class="skip" href="#main"><span data-i18n="skip">Skip to content</span></a>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
@@ -40,21 +40,21 @@
   <header>
     <div class="bar">
       <a class="brand" href="../"><img width="39" height="34" src="../mark.svg" alt="">Campus Tutor</a>
-      <nav aria-label="Main navigation" data-zh="主导航">
-        <a href="../"><span lang="en">Overview</span><span lang="zh">首页</span></a>
-        <a href="../quick-start/" aria-current="page"><span lang="en">Quick start</span><span lang="zh">快速入门</span></a>
-        <a href="../features/"><span lang="en">Features</span><span lang="zh">功能一览</span></a>
-        <a href="../contribute/"><span lang="en">Contribute</span><span lang="zh">参与贡献</span></a>
+      <nav aria-label="Main navigation" data-label="navigation">
+        <a href="../"><span data-i18n="overview">Overview</span></a>
+        <a href="../quick-start/" aria-current="page"><span data-i18n="quickStart">Quick start</span></a>
+        <a href="../features/"><span data-i18n="features">Features</span></a>
+        <a href="../contribute/"><span data-i18n="contribute">Contribute</span></a>
       </nav>
       <div class="actions">
-        <a class="github-star" href="https://github.com/WINGS-UHM/CampusTutor" aria-label="Star Campus Tutor on GitHub" data-zh="在 GitHub 上为 Campus Tutor 加星" aria-describedby="star-count">
+        <a class="github-star" href="https://github.com/WINGS-UHM/campus-tutor" aria-label="Star Campus Tutor on GitHub" data-label="starLabel" aria-describedby="star-count">
           <span class="star-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.24c-3.21.7-3.89-1.36-3.89-1.36-.53-1.33-1.29-1.68-1.29-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.19a10.98 10.98 0 0 1 5.78 0c2.2-1.5 3.16-1.19 3.16-1.19.64 1.59.24 2.77.12 3.06.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.26 5.69.42.36.78 1.06.78 2.14v3.25c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
             <svg viewBox="0 0 24 24" fill="currentColor">
               <path d="M11 2.7q1-2 2 0l2.7 5.6 6.1.9q2.1.3.6 1.8L18 15.3l1.1 6q.3 2-1.6 1L12 19.4l-5.5 2.9q-1.9 1-1.6-1l1.1-6L1.6 11q-1.5-1.5.6-1.8l6.1-.9Z"/>
             </svg>
           </span>
-          <span lang="en">Star</span><span lang="zh">加星</span>
+          <span data-i18n="star">Star</span>
           <span id="star-count" hidden></span>
         </a>
         <button class="icon-link" id="theme" hidden>
@@ -62,14 +62,19 @@
           <svg aria-hidden="true" class="moon" viewBox="0 0 24 24"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/></svg>
         </button>
         <div class="language" hidden>
-          <button type="button" id="language-trigger" aria-haspopup="menu" aria-controls="language-menu" aria-expanded="false" aria-label="Language, English" data-zh="语言，简体中文">
+          <button type="button" id="language-trigger" aria-haspopup="menu" aria-controls="language-menu" aria-expanded="false" aria-label="Language, English" data-label="language">
             <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
-            <span lang="en">EN</span><span lang="zh">中文</span>
+            <span data-i18n="code">EN</span>
             <svg aria-hidden="true"><use href="#chevron"/></svg>
           </button>
           <div id="language-menu" role="menu" aria-labelledby="language-trigger" hidden>
             <button type="button" role="menuitemradio" lang="en" aria-checked="true" tabindex="-1">English</button>
             <button type="button" role="menuitemradio" lang="zh" aria-checked="false" tabindex="-1">简体中文</button>
+            <button type="button" role="menuitemradio" lang="zh-Hant" aria-checked="false" tabindex="-1">繁體中文</button>
+            <button type="button" role="menuitemradio" lang="ja" aria-checked="false" tabindex="-1">日本語</button>
+            <button type="button" role="menuitemradio" lang="ko" aria-checked="false" tabindex="-1">한국어</button>
+            <button type="button" role="menuitemradio" lang="es" aria-checked="false" tabindex="-1">Español</button>
+            <button type="button" role="menuitemradio" lang="fr" aria-checked="false" tabindex="-1">Français</button>
           </div>
         </div>
       </div>
@@ -80,195 +85,195 @@
 
     <aside class="chapters" id="chapters">
       <div class="side-tools">
-        <label class="search"><svg aria-hidden="true"><use href="#ic-search"/></svg><input type="search" placeholder="Search guides" aria-label="Search guides" data-zh="搜索指南" aria-controls="chapter-list"><kbd>⌘ K</kbd></label>
-        <button class="contents" type="button" aria-expanded="false" aria-controls="chapter-list"><svg aria-hidden="true"><use href="#ic-menu"/></svg><span lang="en">Guides</span><span lang="zh">目录</span></button>
+        <label class="search"><svg aria-hidden="true"><use href="#ic-search"/></svg><input type="search" placeholder="Search guides" aria-label="Search guides" data-label="search" aria-controls="chapter-list"><kbd>⌘ K</kbd></label>
+        <button class="contents" type="button" aria-expanded="false" aria-controls="chapter-list"><svg aria-hidden="true"><use href="#ic-menu"/></svg><span data-i18n="guides">Guides</span></button>
       </div>
       <div id="chapter-list">
-        <details open><summary><span lang="en">Getting started</span><span lang="zh">开始使用</span><svg aria-hidden="true"><use href="#chevron"/></svg></summary><div>
-          <a href="#join"><span lang="en">Join your first course</span><span lang="zh">加入第一门课</span></a>
-          <a href="#modules"><span lang="en">Read course materials</span><span lang="zh">阅读课程资料</span></a>
+        <details open><summary><span data-i18n="start">Getting started</span><svg aria-hidden="true"><use href="#chevron"/></svg></summary><div>
+          <a href="#join"><span data-i18n="join">Join your first course</span></a>
+          <a href="#modules"><span data-i18n="readings">Read course materials</span></a>
         </div></details>
-        <details open><summary><span lang="en">For students</span><span lang="zh">学生指南</span><svg aria-hidden="true"><use href="#chevron"/></svg></summary><div>
-          <a href="#tutor"><span lang="en">Ask Tutor for help</span><span lang="zh">向 Tutor 提问</span></a>
-          <a href="#practice"><span lang="en">Practice missed topics</span><span lang="zh">针对错题练习</span></a>
-          <a href="#calendar"><span lang="en">Plan your week</span><span lang="zh">安排一周日程</span></a>
-          <a href="#grades"><span lang="en">Understand your grades</span><span lang="zh">读懂成绩</span></a>
+        <details open><summary><span data-i18n="students">For students</span><svg aria-hidden="true"><use href="#chevron"/></svg></summary><div>
+          <a href="#tutor"><span data-i18n="askTutor">Ask Tutor for help</span></a>
+          <a href="#practice"><span data-i18n="practice">Practice missed topics</span></a>
+          <a href="#calendar"><span data-i18n="week">Plan your week</span></a>
+          <a href="#grades"><span data-i18n="understand">Understand your grades</span></a>
         </div></details>
-        <details open><summary><span lang="en">For instructors</span><span lang="zh">教师指南</span><svg aria-hidden="true"><use href="#chevron"/></svg></summary><div>
-          <a href="#teaching"><span lang="en">Set up a section</span><span lang="zh">设置教学班</span></a>
-          <a href="#assessments"><span lang="en">Run a quiz</span><span lang="zh">组织测验</span></a>
+        <details open><summary><span data-i18n="instructors">For instructors</span><svg aria-hidden="true"><use href="#chevron"/></svg></summary><div>
+          <a href="#teaching"><span data-i18n="teaching">Set up a section</span></a>
+          <a href="#assessments"><span data-i18n="assessments">Run a quiz</span></a>
         </div></details>
-        <p hidden role="status" class="empty-search"><span lang="en">No matching guide. Try another word.</span><span lang="zh">没有匹配的章节，请换个关键词。</span></p>
+        <p hidden role="status" class="empty-search"><span data-i18n="noResults">No matching guide. Try another word.</span></p>
       </div>
     </aside>
     <div class="manual">
       <article id="join">
-        <h1 tabindex="-1"><span lang="en">Join your first course</span><span lang="zh">加入第一门课</span></h1>
-        <p><span lang="en">Start with the email address you use for class. You’ll also need your course code, term, and section number.</span><span lang="zh">准备好上课使用的邮箱、课程代码、学期和班级编号，就可以开始了。</span></p>
-        <h2 id="join-account"><span lang="en">Sign in or create an account</span><span lang="zh">注册或登录</span></h2>
+        <h1 tabindex="-1"><span data-i18n="join">Join your first course</span></h1>
+        <p><span data-i18n="joinIntro">Start with the email address you use for class. You’ll also need your course code, term, and section number.</span></p>
+        <h2 id="join-account"><span data-i18n="signIn">Sign in or create an account</span></h2>
         <ol>
-          <li><span lang="en">Open <a href="https://campus-tutor.147-224-57-207.sslip.io/#library">Campus Tutor</a>. If you already have an account, select <b>Sign in</b>.</span><span lang="zh">打开 <a href="https://campus-tutor.147-224-57-207.sslip.io/#library">Campus Tutor</a>。已有账号可选择 <b>Sign in</b> 登录。</span></li>
-          <li><span lang="en">For a new account, choose <b>Create an account</b>. Enter your name, email, and a password.</span><span lang="zh">首次使用请点击 <b>Create an account</b>，填写姓名、邮箱并设置密码。</span></li>
-          <li><span lang="en">Select <b>Send verification code</b>. Enter the six digits sent to your email to finish registration.</span><span lang="zh">点击 <b>Send verification code</b>，输入邮件中的六位验证码完成注册。</span></li>
+          <li><span data-i18n="openSite">Open <a href="https://campus-tutor.147-224-57-207.sslip.io/#library">Campus Tutor</a>. If you already have an account, select <b>Sign in</b>.</span></li>
+          <li><span data-i18n="register">For a new account, choose <b>Create an account</b>. Enter your name, email, and a password.</span></li>
+          <li><span data-i18n="verify">Select <b>Send verification code</b>. Enter the six digits sent to your email to finish registration.</span></li>
         </ol>
-        <h2 id="join-section"><span lang="en">Find the right section</span><span lang="zh">找到对应的教学班</span></h2>
+        <h2 id="join-section"><span data-i18n="findSection">Find the right section</span></h2>
         <ol>
-          <li><span lang="en">Go to <b>Library → All courses</b>. Search for a course by code or title.</span><span lang="zh">前往 <b>Library → All courses</b>，按课程代码或名称查找。</span></li>
-          <li><span lang="en">Check the term and section on the card. Two sections of the same course can have different deadlines.</span><span lang="zh">核对卡片上的学期和班号。同一课程不同班的截止日期可能不同。</span></li>
-          <li><span lang="en">Choose <b>Request access</b>. While your instructor reviews the request, the card shows <b>Awaiting approval</b>.</span><span lang="zh">选择 <b>Request access</b>。教师审核期间，卡片会显示 <b>Awaiting approval</b>。</span></li>
+          <li><span data-i18n="courseSearch">Go to <b>Library → All courses</b>. Search for a course by code or title.</span></li>
+          <li><span data-i18n="term">Check the term and section on the card. Two sections of the same course can have different deadlines.</span></li>
+          <li><span data-i18n="request">Choose <b>Request access</b>. While your instructor reviews the request, the card shows <b>Awaiting approval</b>.</span></li>
         </ol>
-        <h2 id="join-open"><span lang="en">Open your course</span><span lang="zh">进入课程</span></h2>
+        <h2 id="join-open"><span data-i18n="openCourse">Open your course</span></h2>
         <ol>
-          <li><span lang="en">After approval, go to <b>Library → My courses</b> and select the course card.</span><span lang="zh">申请获批后，前往 <b>Library → My courses</b>，选择课程卡。</span></li>
-          <li><span lang="en">In <b>Overview</b>, check the class schedule and the next assignment. If your course is missing, confirm the section and roster email with your instructor.</span><span lang="zh">打开 <b>Overview</b> 查看上课时间与下一项作业。如果找不到课程，请向教师核对班号和名单上的邮箱。</span></li>
+          <li><span data-i18n="approved">After approval, go to <b>Library → My courses</b> and select the course card.</span></li>
+          <li><span data-i18n="roster">In <b>Overview</b>, check the class schedule and the next assignment. If your course is missing, confirm the section and roster email with your instructor.</span></li>
         </ol>
         <div class="neighbors">
-          <a href="#modules"><span lang="en">Read course materials</span><span lang="zh">阅读课程资料</span><svg aria-hidden="true"><use href="#ic-right"/></svg></a>
+          <a href="#modules"><span data-i18n="readings">Read course materials</span><svg aria-hidden="true"><use href="#ic-right"/></svg></a>
         </div>
       </article>
       <article id="modules">
-        <h1 tabindex="-1"><span lang="en">Read course materials</span><span lang="zh">阅读课程资料</span></h1>
-        <p><span lang="en">Use Modules to work through a topic in the order your instructor arranged it.</span><span lang="zh">在 Modules 中按教师安排的顺序学习每个主题。</span></p>
-        <h2 id="modules-find"><span lang="en">Find a reading</span><span lang="zh">查找阅读材料</span></h2>
+        <h1 tabindex="-1"><span data-i18n="readings">Read course materials</span></h1>
+        <p><span data-i18n="modulesIntro">Use Modules to work through a topic in the order your instructor arranged it.</span></p>
+        <h2 id="modules-find"><span data-i18n="findReading">Find a reading</span></h2>
         <ol>
-          <li><span lang="en">Open your course and choose <b>Modules</b>. Expand a topic to see its readings, practice, and assignments.</span><span lang="zh">进入课程，选择 <b>Modules</b>。展开主题查看阅读材料、练习和作业。</span></li>
-          <li><span lang="en">Search by title or use <b>Unread</b> to narrow the list. Select the reading to open it.</span><span lang="zh">按标题搜索，或选择 <b>Unread</b> 筛选。点击标题打开资料。</span></li>
+          <li><span data-i18n="topic">Open your course and choose <b>Modules</b>. Expand a topic to see its readings, practice, and assignments.</span></li>
+          <li><span data-i18n="unread">Search by title or use <b>Unread</b> to narrow the list. Select the reading to open it.</span></li>
         </ol>
-        <h2 id="modules-resume"><span lang="en">Keep your place</span><span lang="zh">保存阅读位置</span></h2>
+        <h2 id="modules-resume"><span data-i18n="keepPlace">Keep your place</span></h2>
         <ol>
-          <li><span lang="en">Choose <b>Minimize</b> to put the reading in the sidebar while you work on a question.</span><span lang="zh">点击 <b>Minimize</b>，将阅读窗口收至侧栏，继续解题。</span></li>
-          <li><span lang="en">Select its thumbnail to return. Keep the same browser tab open to preserve the minimized window.</span><span lang="zh">点击缩略图返回。请保持当前浏览器标签页打开，以保留最小化窗口。</span></li>
+          <li><span data-i18n="minimize">Choose <b>Minimize</b> to put the reading in the sidebar while you work on a question.</span></li>
+          <li><span data-i18n="restore">Select its thumbnail to return. Keep the same browser tab open to preserve the minimized window.</span></li>
         </ol>
         <div class="neighbors">
-          <a href="#join"><svg aria-hidden="true"><use href="#ic-left"/></svg><span lang="en">Join your first course</span><span lang="zh">加入第一门课</span></a>
-          <a href="#tutor"><span lang="en">Ask Tutor for help</span><span lang="zh">向 Tutor 提问</span><svg aria-hidden="true"><use href="#ic-right"/></svg></a>
+          <a href="#join"><svg aria-hidden="true"><use href="#ic-left"/></svg><span data-i18n="join">Join your first course</span></a>
+          <a href="#tutor"><span data-i18n="askTutor">Ask Tutor for help</span><svg aria-hidden="true"><use href="#ic-right"/></svg></a>
         </div>
       </article>
       <article id="tutor">
-        <h1 tabindex="-1"><span lang="en">Ask Tutor for help</span><span lang="zh">向 Tutor 提问</span></h1>
-        <p><span lang="en">Start with a specific question and show the step you’re unsure about.</span><span lang="zh">把问题写具体，并标出自己不确定的那一步。</span></p>
-        <h2 id="tutor-question"><span lang="en">Choose the level of help</span><span lang="zh">选择帮助程度</span></h2>
+        <h1 tabindex="-1"><span data-i18n="askTutor">Ask Tutor for help</span></h1>
+        <p><span data-i18n="tutorIntro">Start with a specific question and show the step you’re unsure about.</span></p>
+        <h2 id="tutor-question"><span data-i18n="helpLevel">Choose the level of help</span></h2>
         <ol>
-          <li><span lang="en">From a course, open <b>Tutor</b>. Enter your question and select <b>Add your attempt</b> to include your reasoning.</span><span lang="zh">在课程内打开 <b>Tutor</b>，输入问题，通过 <b>Add your attempt</b> 补充解题过程。</span></li>
-          <li><span lang="en">Choose <b>Hint</b> for a nudge, <b>Next step</b> for one more step, or <b>Explanation</b> for a fuller account. Select <b>Ask Tutor</b>.</span><span lang="zh">需要提示时选择 <b>Hint</b>，想看下一步时选择 <b>Next step</b>，需要详细讲解时选择 <b>Explanation</b>。然后点击 <b>Ask Tutor</b>。</span></li>
+          <li><span data-i18n="attempt">From a course, open <b>Tutor</b>. Enter your question and select <b>Add your attempt</b> to include your reasoning.</span></li>
+          <li><span data-i18n="helpOptions">Choose <b>Hint</b> for a nudge, <b>Next step</b> for one more step, or <b>Explanation</b> for a fuller account. Select <b>Ask Tutor</b>.</span></li>
         </ol>
-        <h2 id="tutor-sources"><span lang="en">Check the cited passages</span><span lang="zh">核对引文</span></h2>
+        <h2 id="tutor-sources"><span data-i18n="citations">Check the cited passages</span></h2>
         <ol>
-          <li><span lang="en">Expand <b>Sources</b> below the response. Read the excerpts and check the page numbers in the original text.</span><span lang="zh">展开回答下的 <b>Sources</b>。阅读引用段落，根据页码核对原文。</span></li>
-          <li><span lang="en">If a passage doesn’t support the answer, take the question and the passage to your instructor.</span><span lang="zh">如果引用段落无法支持回答，请带着问题和原文向教师核实。</span></li>
+          <li><span data-i18n="checkPages">Expand <b>Sources</b> below the response. Read the excerpts and check the page numbers in the original text.</span></li>
+          <li><span data-i18n="askInstructor">If a passage doesn’t support the answer, take the question and the passage to your instructor.</span></li>
         </ol>
         <div class="neighbors">
-          <a href="#modules"><svg aria-hidden="true"><use href="#ic-left"/></svg><span lang="en">Read course materials</span><span lang="zh">阅读课程资料</span></a>
-          <a href="#practice"><span lang="en">Practice missed topics</span><span lang="zh">针对错题练习</span><svg aria-hidden="true"><use href="#ic-right"/></svg></a>
+          <a href="#modules"><svg aria-hidden="true"><use href="#ic-left"/></svg><span data-i18n="readings">Read course materials</span></a>
+          <a href="#practice"><span data-i18n="practice">Practice missed topics</span><svg aria-hidden="true"><use href="#ic-right"/></svg></a>
         </div>
       </article>
       <article id="practice">
-        <h1 tabindex="-1"><span lang="en">Practice missed topics</span><span lang="zh">针对错题练习</span></h1>
-        <p><span lang="en">Your progress page connects earlier attempts with another chance to practice.</span><span lang="zh">从以往的作答记录中找出需要巩固的知识点。</span></p>
-        <h2 id="practice-mistakes"><span lang="en">Review an attempt</span><span lang="zh">复盘作答</span></h2>
+        <h1 tabindex="-1"><span data-i18n="practice">Practice missed topics</span></h1>
+        <p><span data-i18n="practiceIntro">Your progress page connects earlier attempts with another chance to practice.</span></p>
+        <h2 id="practice-mistakes"><span data-i18n="review">Review an attempt</span></h2>
         <ol>
-          <li><span lang="en">Open <b>My progress → Mistakes</b> in the course. Pick one topic to revisit.</span><span lang="zh">在课程中打开 <b>My progress → Mistakes</b>，选择一个要复习的知识点。</span></li>
-          <li><span lang="en">Use <b>History</b> to compare your earlier answers with released results.</span><span lang="zh">进入 <b>History</b>，将之前的作答与已公布的结果对照。</span></li>
+          <li><span data-i18n="mistakes">Open <b>My progress → Mistakes</b> in the course. Pick one topic to revisit.</span></li>
+          <li><span data-i18n="history">Use <b>History</b> to compare your earlier answers with released results.</span></li>
         </ol>
-        <h2 id="practice-retry"><span lang="en">Try a related question</span><span lang="zh">再练一道同类题</span></h2>
+        <h2 id="practice-retry"><span data-i18n="related">Try a related question</span></h2>
         <ol>
-          <li><span lang="en">Choose <b>Targeted practice</b> and select a topic with available questions.</span><span lang="zh">进入 <b>Targeted practice</b>，选择有可用题目的主题。</span></li>
-          <li><span lang="en">Try the question before asking for a hint. Tutor and targeted practice can pause during formal assessments.</span><span lang="zh">先自行作答，再根据需要请求提示。正式考核期间，答疑与针对性练习可能暂停。</span></li>
+          <li><span data-i18n="targeted">Choose <b>Targeted practice</b> and select a topic with available questions.</span></li>
+          <li><span data-i18n="practicePause">Try the question before asking for a hint. Tutor and targeted practice can pause during formal assessments.</span></li>
         </ol>
         <div class="neighbors">
-          <a href="#tutor"><svg aria-hidden="true"><use href="#ic-left"/></svg><span lang="en">Ask Tutor for help</span><span lang="zh">向 Tutor 提问</span></a>
-          <a href="#calendar"><span lang="en">Plan your week</span><span lang="zh">安排一周日程</span><svg aria-hidden="true"><use href="#ic-right"/></svg></a>
+          <a href="#tutor"><svg aria-hidden="true"><use href="#ic-left"/></svg><span data-i18n="askTutor">Ask Tutor for help</span></a>
+          <a href="#calendar"><span data-i18n="week">Plan your week</span><svg aria-hidden="true"><use href="#ic-right"/></svg></a>
         </div>
       </article>
       <article id="calendar">
-        <h1 tabindex="-1"><span lang="en">Plan your week</span><span lang="zh">安排一周日程</span></h1>
-        <p><span lang="en">The calendar combines your course schedule with personal tasks and study sessions.</span><span lang="zh">日历把课程安排、个人任务和学习活动放在一起。</span></p>
-        <h2 id="calendar-view"><span lang="en">Switch calendar views</span><span lang="zh">切换日历视图</span></h2>
+        <h1 tabindex="-1"><span data-i18n="week">Plan your week</span></h1>
+        <p><span data-i18n="calendarIntro">The calendar combines your course schedule with personal tasks and study sessions.</span></p>
+        <h2 id="calendar-view"><span data-i18n="calendarViews">Switch calendar views</span></h2>
         <ol>
-          <li><span lang="en">Select <b>Calendar</b> in the sidebar and choose <b>Month</b> to see the whole month.</span><span lang="zh">在侧栏选择 <b>Calendar</b>，点击 <b>Month</b> 查看整个月。</span></li>
-          <li><span lang="en">Choose a date, then <b>Week</b>. Check <b>Schedule</b> and <b>Due soon</b> for meetings and assignments.</span><span lang="zh">选中日期并切换到 <b>Week</b>，在 <b>Schedule</b> 和 <b>Due soon</b> 查看课程和作业。</span></li>
+          <li><span data-i18n="monthView">Select <b>Calendar</b> in the sidebar and choose <b>Month</b> to see the whole month.</span></li>
+          <li><span data-i18n="weekView">Choose a date, then <b>Week</b>. Check <b>Schedule</b> and <b>Due soon</b> for meetings and assignments.</span></li>
         </ol>
-        <h2 id="calendar-tasks"><span lang="en">Add a private task</span><span lang="zh">添加个人任务</span></h2>
+        <h2 id="calendar-tasks"><span data-i18n="privateTask">Add a private task</span></h2>
         <ol>
-          <li><span lang="en">Under <b>My tasks</b>, choose <b>Add task</b>. Enter a title and a day. Add a time if you need a reminder.</span><span lang="zh">在 <b>My tasks</b> 下选择 <b>Add task</b>，填写标题和日期。需要提醒时，请添加时间。</span></li>
-          <li><span lang="en">Save the task. Mark it complete with the checkbox beside its title.</span><span lang="zh">保存任务，完成后勾选标题旁的复选框。</span></li>
+          <li><span data-i18n="taskDetails">Under <b>My tasks</b>, choose <b>Add task</b>. Enter a title and a day. Add a time if you need a reminder.</span></li>
+          <li><span data-i18n="taskDone">Save the task. Mark it complete with the checkbox beside its title.</span></li>
         </ol>
-        <h2 id="calendar-event"><span lang="en">Schedule a study group</span><span lang="zh">安排小组学习</span></h2>
+        <h2 id="calendar-event"><span data-i18n="studyGroup">Schedule a study group</span></h2>
         <ol>
-          <li><span lang="en">Choose <b>Add event</b>. Set the time and meeting place.</span><span lang="zh">选择 <b>Add event</b>，填写时间和地点。</span></li>
-          <li><span lang="en">Choose the course section and invite classmates, or keep the event private. Check the time zone before saving.</span><span lang="zh">选择课程和班级邀请同学，或将活动设为私人。保存前核对时区。</span></li>
+          <li><span data-i18n="event">Choose <b>Add event</b>. Set the time and meeting place.</span></li>
+          <li><span data-i18n="invite">Choose the course section and invite classmates, or keep the event private. Check the time zone before saving.</span></li>
         </ol>
         <div class="neighbors">
-          <a href="#practice"><svg aria-hidden="true"><use href="#ic-left"/></svg><span lang="en">Practice missed topics</span><span lang="zh">针对错题练习</span></a>
-          <a href="#grades"><span lang="en">Understand your grades</span><span lang="zh">读懂成绩</span><svg aria-hidden="true"><use href="#ic-right"/></svg></a>
+          <a href="#practice"><svg aria-hidden="true"><use href="#ic-left"/></svg><span data-i18n="practice">Practice missed topics</span></a>
+          <a href="#grades"><span data-i18n="understand">Understand your grades</span><svg aria-hidden="true"><use href="#ic-right"/></svg></a>
         </div>
       </article>
       <article id="grades">
-        <h1 tabindex="-1"><span lang="en">Understand your grades</span><span lang="zh">读懂成绩</span></h1>
-        <p><span lang="en">The grade report shows results your instructor has released so far.</span><span lang="zh">成绩报告展示教师目前已公布的评分结果。</span></p>
-        <h2 id="grades-review"><span lang="en">Check a score</span><span lang="zh">查看分数</span></h2>
+        <h1 tabindex="-1"><span data-i18n="understand">Understand your grades</span></h1>
+        <p><span data-i18n="gradeIntro">The grade report shows results your instructor has released so far.</span></p>
+        <h2 id="grades-review"><span data-i18n="checkGrade">Check a score</span></h2>
         <ol>
-          <li><span lang="en">Open <b>Grades</b> in your course. Choose <b>All</b> or filter by group to focus on homework, quizzes, or exams.</span><span lang="zh">进入课程的 <b>Grades</b>，选择 <b>All</b> 或按作业、测验、考试等类别筛选。</span></li>
-          <li><span lang="en">Expand <b>Group weights</b> if your course uses weighted grading. Groups with no scores are left out of the current calculation.</span><span lang="zh">如果课程按权重计分，展开 <b>Group weights</b>。暂无分数的类别不参与当前成绩计算。</span></li>
+          <li><span data-i18n="gradeFilter">Open <b>Grades</b> in your course. Choose <b>All</b> or filter by group to focus on homework, quizzes, or exams.</span></li>
+          <li><span data-i18n="weights">Expand <b>Group weights</b> if your course uses weighted grading. Groups with no scores are left out of the current calculation.</span></li>
         </ol>
-        <h2 id="grades-trend"><span lang="en">Read the score trend</span><span lang="zh">查看成绩趋势</span></h2>
+        <h2 id="grades-trend"><span data-i18n="trend">Read the score trend</span></h2>
         <ol>
-          <li><span lang="en">Select <b>View analysis</b> when a score is available. Choose a point on <b>Score trend</b> to inspect that assessment.</span><span lang="zh">有可用分数后，点击 <b>View analysis</b>。在 <b>Score trend</b> 曲线上选择一点，查看该次考核。</span></li>
-          <li><span lang="en">If a class distribution is available, compare your score with the median and the middle 50% of scores. Small or tightly clustered groups stay private.</span><span lang="zh">如果显示班级分布，可将得分与中位数和中间 50% 的分数区间对照。人数过少或分数过于集中时不显示分布。</span></li>
+          <li><span data-i18n="analysis">Select <b>View analysis</b> when a score is available. Choose a point on <b>Score trend</b> to inspect that assessment.</span></li>
+          <li><span data-i18n="distribution">If a class distribution is available, compare your score with the median and the middle 50% of scores. Small or tightly clustered groups stay private.</span></li>
         </ol>
         <div class="neighbors">
-          <a href="#calendar"><svg aria-hidden="true"><use href="#ic-left"/></svg><span lang="en">Plan your week</span><span lang="zh">安排一周日程</span></a>
-          <a href="#teaching"><span lang="en">Set up a section</span><span lang="zh">设置教学班</span><svg aria-hidden="true"><use href="#ic-right"/></svg></a>
+          <a href="#calendar"><svg aria-hidden="true"><use href="#ic-left"/></svg><span data-i18n="week">Plan your week</span></a>
+          <a href="#teaching"><span data-i18n="teaching">Set up a section</span><svg aria-hidden="true"><use href="#ic-right"/></svg></a>
         </div>
       </article>
       <article id="teaching">
-        <h1 tabindex="-1"><span lang="en">Set up a section</span><span lang="zh">设置教学班</span></h1>
-        <p><span lang="en">Use the email address your administrator invited for teaching access.</span><span lang="zh">请使用管理员邀请的邮箱获取教学权限。</span></p>
-        <h2 id="teaching-roster"><span lang="en">Manage enrollment</span><span lang="zh">管理选课</span></h2>
+        <h1 tabindex="-1"><span data-i18n="teaching">Set up a section</span></h1>
+        <p><span data-i18n="instructorIntro">Use the email address your administrator invited for teaching access.</span></p>
+        <h2 id="teaching-roster"><span data-i18n="enrollment">Manage enrollment</span></h2>
         <ol>
-          <li><span lang="en">Open <b>Library → Teaching</b>. Choose an assigned section or select <b>Create course</b> if you have permission.</span><span lang="zh">进入 <b>Library → Teaching</b>。打开负责的班级，有权限时也可点击 <b>Create course</b>。</span></li>
-          <li><span lang="en">In <b>Manage course → Students</b>, check each request against your roster before approving it.</span><span lang="zh">在 <b>Manage course → Students</b> 中对照名单核实每项申请，再批准加入。</span></li>
+          <li><span data-i18n="createCourse">Open <b>Library → Teaching</b>. Choose an assigned section or select <b>Create course</b> if you have permission.</span></li>
+          <li><span data-i18n="approve">In <b>Manage course → Students</b>, check each request against your roster before approving it.</span></li>
         </ol>
-        <h2 id="teaching-publish"><span lang="en">Share materials</span><span lang="zh">发布资料</span></h2>
+        <h2 id="teaching-publish"><span data-i18n="materials">Share materials</span></h2>
         <ol>
-          <li><span lang="en">Choose <b>Materials → Add material</b>. Check the sections under <b>Assign to</b> before publishing.</span><span lang="zh">选择 <b>Materials → Add material</b>。发布前核实 <b>Assign to</b> 下的班级。</span></li>
-          <li><span lang="en">In <b>Textbook library</b>, publish the textbooks you want Tutor to search. Use <b>Student view</b> to check what students can see.</span><span lang="zh">在 <b>Textbook library</b> 发布希望 Tutor 检索的教材。使用 <b>Student view</b> 核对学生看到的内容。</span></li>
+          <li><span data-i18n="assign">Choose <b>Materials → Add material</b>. Check the sections under <b>Assign to</b> before publishing.</span></li>
+          <li><span data-i18n="textbooks">In <b>Textbook library</b>, publish the textbooks you want Tutor to search. Use <b>Student view</b> to check what students can see.</span></li>
         </ol>
         <div class="neighbors">
-          <a href="#grades"><svg aria-hidden="true"><use href="#ic-left"/></svg><span lang="en">Understand your grades</span><span lang="zh">读懂成绩</span></a>
-          <a href="#assessments"><span lang="en">Run a quiz</span><span lang="zh">组织测验</span><svg aria-hidden="true"><use href="#ic-right"/></svg></a>
+          <a href="#grades"><svg aria-hidden="true"><use href="#ic-left"/></svg><span data-i18n="understand">Understand your grades</span></a>
+          <a href="#assessments"><span data-i18n="assessments">Run a quiz</span><svg aria-hidden="true"><use href="#ic-right"/></svg></a>
         </div>
       </article>
       <article id="assessments">
-        <h1 tabindex="-1"><span lang="en">Run a quiz</span><span lang="zh">组织测验</span></h1>
-        <p><span lang="en">Check the section, schedule, and student experience before opening a formal quiz.</span><span lang="zh">开放正式测验前，核对班级、时间并检查学生视图。</span></p>
-        <h2 id="assessments-prepare"><span lang="en">Prepare the quiz</span><span lang="zh">准备测验</span></h2>
+        <h1 tabindex="-1"><span data-i18n="assessments">Run a quiz</span></h1>
+        <p><span data-i18n="quizIntro">Check the section, schedule, and student experience before opening a formal quiz.</span></p>
+        <h2 id="assessments-prepare"><span data-i18n="prepareQuiz">Prepare the quiz</span></h2>
         <ol>
-          <li><span lang="en">Open <b>Quizzes &amp; exams</b>. Review the questions, points, and time limits.</span><span lang="zh">打开 <b>Quizzes &amp; exams</b>，核对题目、分值和时间限制。</span></li>
-          <li><span lang="en">Check the section and time zone, then schedule the quiz. Explain any browser requirements to students in advance.</span><span lang="zh">核对班级和时区，再安排测验。请提前向学生说明浏览器要求。</span></li>
+          <li><span data-i18n="reviewQuiz">Open <b>Quizzes &amp; exams</b>. Review the questions, points, and time limits.</span></li>
+          <li><span data-i18n="scheduleQuiz">Check the section and time zone, then schedule the quiz. Explain any browser requirements to students in advance.</span></li>
         </ol>
-        <h2 id="assessments-release"><span lang="en">Release results</span><span lang="zh">公布成绩</span></h2>
+        <h2 id="assessments-release"><span data-i18n="release">Release results</span></h2>
         <ol>
-          <li><span lang="en">After the quiz closes, review submissions and finalize scores.</span><span lang="zh">测验关闭后，审核学生作答并确认分数。</span></li>
-          <li><span lang="en">Select <b>Release results</b> when the scores are ready for students to view.</span><span lang="zh">确认无误后点击 <b>Release results</b>，让学生查看成绩。</span></li>
+          <li><span data-i18n="finalize">After the quiz closes, review submissions and finalize scores.</span></li>
+          <li><span data-i18n="publish">Select <b>Release results</b> when the scores are ready for students to view.</span></li>
         </ol>
         <div class="neighbors">
-          <a href="#teaching"><svg aria-hidden="true"><use href="#ic-left"/></svg><span lang="en">Set up a section</span><span lang="zh">设置教学班</span></a>
+          <a href="#teaching"><svg aria-hidden="true"><use href="#ic-left"/></svg><span data-i18n="teaching">Set up a section</span></a>
         </div>
       </article>
     </div>
     <aside class="outline">
-      <strong><span lang="en">On this page</span><span lang="zh">本页目录</span></strong>
+      <strong><span data-i18n="onPage">On this page</span></strong>
       <div></div>
     </aside>
   </main>
 
   <footer>
     <span>Campus Tutor <span class="dot">·</span> <a href="https://github.com/WINGS-UHM">WINGS-UHM <svg aria-hidden="true"><use href="#out"/></svg></a></span>
-    <a href="#top"><span lang="en">Back to top</span><span lang="zh">返回顶部</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a href="#top"><span data-i18n="backTop">Back to top</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </footer>
-  <dialog id="viewer" aria-label="Interface screenshot" data-zh="界面截图">
-    <button type="button" class="close" aria-label="Close" data-zh="关闭"><svg aria-hidden="true"><use href="#ic-close"/></svg></button>
+  <dialog id="viewer" aria-label="Interface screenshot" data-label="screenshot">
+    <button type="button" class="close" aria-label="Close" data-label="close"><svg aria-hidden="true"><use href="#ic-close"/></svg></button>
     <img alt="">
   </dialog>
 </body>

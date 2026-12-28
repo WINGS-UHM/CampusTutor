@@ -1,0 +1,17 @@
+name = "campus-tutor-likes"
+main = "worker.js"
+compatibility_date = "2026-06-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+SITE_ORIGIN = "https://wings-uhm.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "campus-tutor-likes"
+
+[[ratelimits]]
+name = "WRITES"
+namespace_id = "6384271"
+simple = { limit = 60, period = 60 }

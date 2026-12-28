@@ -1,1 +1,11 @@
 .DS_Store
+
+.wrangler/
+.dev.vars*
+.env*
+node_modules/
+likes/wrangler.toml
+*.sqlite*
+*.db*
+*.pem
+*.key

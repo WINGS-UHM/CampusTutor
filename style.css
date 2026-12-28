@@ -39,9 +39,7 @@
 }
 * { box-sizing: border-box }
 body, h1, h2, h3, p, figure { margin: 0 }
-[hidden], :root[lang=en] span[lang=zh], :root[lang=en] p[lang=zh],
-:root[lang=zh] span[lang=en], :root[lang=zh] p[lang=en],
-.symbols, [data-theme=dark] .sun, :root:not([data-theme=dark]) .moon { display: none }
+[hidden], .symbols, [data-theme=dark] .sun, :root:not([data-theme=dark]) .moon { display: none }
 a, button { color: inherit; text-decoration: none; font: inherit; cursor: pointer }
 button { border: 0; background: none; padding: 0 }
 p { color: var(--body); text-wrap: pretty }
@@ -85,6 +83,8 @@ header {
 .brand img { width: 35px; height: auto }
 [data-theme=dark] .brand img { filter: brightness(1.75) }
 nav, .actions { color: var(--body); font-size: 14px; font-weight: 500; gap: 4px }
+nav a { white-space:nowrap }
+:lang(ja) b { margin-inline:.15em }
 nav a, .icon-link { padding: 6px 13px; border-radius: 7px }
 nav a[aria-current], nav a:hover, .icon-link:hover { background: var(--soft); color: var(--ink) }
 nav a[aria-current] { font-weight: 600 }
@@ -143,7 +143,7 @@ nav a[aria-current] { font-weight: 600 }
 #language-trigger[aria-expanded=true] svg:last-child { transform:rotate(180deg) }
 #language-menu {
   position:absolute; right:0; top:calc(100% + 8px); z-index:1;
-  min-width:154px; padding:5px; border-radius:12px;
+  min-width:164px; padding:5px; max-height:calc(100dvh - 80px); overflow:auto; border-radius:12px;
   border:1px solid var(--line); background:var(--paper); color:var(--ink);
   box-shadow:0 3px 6px #16241e08,0 12px 30px -6px #16241e28;
   transform-origin:top right;
@@ -182,9 +182,9 @@ main:focus, h1:focus { outline: none }
 h1,h2 { font: 550 44px/1.12 var(--head); letter-spacing: -.021em; text-wrap: balance }
 h1 { font-size: clamp(50px,5vw,72px) }
 img { max-width: 100%; display: block; height: auto }
-:root[lang=zh] :is(h1:not(#masthead),h2) { font-family: inherit; letter-spacing: -.02em; line-height: 1.32 }
-:root[lang=zh] p { line-height: 1.85 }
-:root[lang=zh] h2 { font-size: 34px }
+:root:is(:lang(zh),:lang(ja),:lang(ko)) :is(h1:not(#masthead),h2) { font-family: inherit; letter-spacing: -.02em; line-height: 1.32 }
+:root:is(:lang(zh),:lang(ja),:lang(ko)) p { line-height: 1.85 }
+:root:is(:lang(zh),:lang(ja),:lang(ko)) h2 { font-size: 34px }
 footer { font-size: 14px; border-top: 1px solid var(--rule); padding: 24px 0 30px; justify-content: space-between; color: var(--body) }
 .dot { margin: 0 5px }
 footer a, .text-link { display: inline-flex; align-items:center; gap: 5px }
@@ -213,7 +213,8 @@ footer a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
 .hero > *, .story > *, .screen > * { min-width: 0 }
 .welcome { padding-bottom: 18px; container-type:inline-size }
 .lead { font: italic 400 clamp(23px,2.05vw,30px)/1.46 var(--head); color: var(--ink); letter-spacing: -.016em; max-width: 560px }
-.lead:lang(zh) { font: 500 26px/1.55 var(--head); word-break:keep-all; overflow-wrap:anywhere }
+.lead:is(:lang(zh),:lang(ja),:lang(ko)) { font: 500 26px/1.55 var(--head); overflow-wrap:anywhere }
+:lang(ko) .lead { word-break:keep-all }
 .inline-links { margin: 13px 0 27px; line-height: 1.95; font-size: clamp(15px,1.23vw,17px) }
 .inline-links a { color: var(--teal); border-bottom: 1px dashed color-mix(in srgb,var(--teal) 50%,transparent); padding-bottom: 3px }
 .inline-links a:hover { border-bottom-style: solid }
@@ -306,10 +307,15 @@ footer a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
 /* From Uiverse.io by simontheonlyone */
 .like-button {
   display:flex; align-items:center; justify-content:center; position:relative;
-  font-size:6px; width:44px; height:44px; flex:none;
+  font-size:6px; min-width:68px; height:44px; flex:none; gap:7px; padding-inline:10px;
   border-radius:11px; background:#fff;
   -webkit-tap-highlight-color:transparent;
 }
+.like-art { display:flex; justify-content:center; align-items:center; width:30px }
+.like-count { color:#34373e; font-size:14px; line-height:1; font-weight:600; font-variant-numeric:tabular-nums }
+.like-button[aria-pressed=true] .like-count { color:#943721 }
+.like-button[aria-busy] { cursor:progress }
+.like-button:not(.failed) .like-error,.like-button.failed :is(.liked,.unliked) { display:none }
 .heart-left,.heart-right {
   width:2.4em; height:4.3em; border-radius:10em; pointer-events:none;
   transform:rotate(var(--tilt)); box-shadow:0 0 .32em #0005;
@@ -327,7 +333,7 @@ footer a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
 .like-feedback {
   position:absolute; right:0; bottom:calc(100% + 6px); padding:4px 10px;
   color:#252525; background:#fff; box-shadow:0 3px 16px #0002;
-  white-space:nowrap; font-size:12px; font-weight:600; line-height:1.4; border-radius:9px;
+  width:max-content; max-width:235px; font-size:12px; font-weight:600; line-height:1.4; border-radius:9px;
   pointer-events:none; opacity:0; transform-origin:bottom right;
 }
 .like-button[aria-pressed=true] .unliked,.like-button[aria-pressed=false] .liked { display:none }
@@ -353,7 +359,7 @@ footer a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
   80% { opacity:1; transform:translateY(-2px) scale(1.04) }
 }
 
-@container (max-width: 430px) {
+@container (max-width: 470px) {
   .links { gap:10px }
   .links .action-pill { padding-inline:6px 10px; font-size:14px }
   .links .primary { width:192px }
@@ -361,7 +367,7 @@ footer a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
   .links .pill-subtitle { font-size:11px }
   .links .action-pill:is(:hover,:focus-visible) .pill-icon { width:36px; height:36px }
 }
-@container (max-width: 385px) {
+@container (max-width: 425px) {
   .links { gap:8px }
   .links .action-pill { padding:5px 9px 5px 5px; font-size:13px }
   .links .primary { width:174px }
@@ -370,15 +376,22 @@ footer a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
   .links .secondary .pill-subtitle { font-size:9px }
   .links .secondary:is(:hover,:focus-visible) .pill-icon { width:32px; height:32px }
 }
-@container (max-width: 331px) {
+@container (max-width: 380px) {
   .links { gap:6px }
-  .links .primary { width:132px }
+  .links .primary { width:145px }
   .links .secondary { width:100px }
   .links .full-name { display:none }
   .links .short-name { display:inline }
   .links .primary .pill-subtitle { font-size:9px }
   .links .action-pill:is(:hover,:focus-visible) { padding-inline:4px; font-size:12px }
   .links .action-pill:is(:hover,:focus-visible) .pill-icon { width:28px; height:28px }
+}
+@container (max-width: 342px) {
+  .links .primary { width:124px }
+  .links .secondary { width:94px }
+  .like-button { min-width:56px; font-size:5px; padding-inline:6px; gap:4px }
+  .like-count { font-size:12px }
+  .like-art { width:24px }
 }
 .card-tools { position:relative; display:flex; align-items:center; justify-content:center; gap: 25px; padding-top: 21px; color:var(--body); font-size: 13px }
 .card-tools button,.card-tools a { display: inline-flex; gap:6px; align-items:center; padding: 4px }
@@ -511,10 +524,10 @@ footer a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
 .outline strong { display:block; font-size:14px; font-weight:500; color:var(--body); margin-bottom:8px }
 .outline a { font-size:15px; line-height:1.5; padding-block:4px }
 .outline :is(a:hover,a[aria-current]) { color:var(--teal); font-weight:550 }
-:root[lang=zh] .manual :is(p,ol) { font-size:17px; line-height:1.96; font-family:inherit }
-:root[lang=zh] .manual h2 { font-size:25px }
-:root[lang=zh] .chapters details a,:root[lang=zh] .outline a { font-size:15px; font-family:inherit }
-:root[lang=zh] .chapters summary { font-weight:600; font-size:16px; font-family:inherit }
+:root:is(:lang(zh),:lang(ja),:lang(ko)) .manual :is(p,ol) { font-size:17px; line-height:1.96; font-family:inherit }
+:root:is(:lang(zh),:lang(ja),:lang(ko)) .manual h2 { font-size:25px }
+:root:is(:lang(zh),:lang(ja),:lang(ko)) .chapters details a,:root:is(:lang(zh),:lang(ja),:lang(ko)) .outline a { font-size:15px; font-family:inherit }
+:root:is(:lang(zh),:lang(ja),:lang(ko)) .chapters summary { font-weight:600; font-size:16px; font-family:inherit }
 
 /* Contribute */
 .contribute main { max-width:1060px }
@@ -591,7 +604,7 @@ footer a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
   .hero { margin-top:17px }
   .welcome { padding:0; text-align:center }
   .lead { font-size:clamp(21px,5.7vw,25px); line-height:1.4; text-wrap:balance }
-  .lead:lang(zh) { font-size:21px }
+  .lead:is(:lang(zh),:lang(ja),:lang(ko)) { font-size:21px }
   .inline-links { font-size:15px; text-wrap:balance; margin-block:11px 24px }
   .links { justify-content:center }
   .showcase { width:96%; align-self:center; margin-top:10px }
@@ -618,7 +631,7 @@ footer a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
   .picker a { padding:7px }
   .screen { display:flex; flex-direction:column-reverse; padding:22px 0; gap:32px }
   .screen-copy h2 { font-size:30px }
-  :root[lang=zh] .choices h2 { font-size:25px }
+  :root:is(:lang(zh),:lang(ja),:lang(ko)) .choices h2 { font-size:25px }
   .gallery-heading h1 { font-size:clamp(30px,9vw,41px) }
   .quick-start main { padding:16px 0 46px }
   .chapters { position:static; max-height:none; overflow:visible }

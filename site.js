@@ -4,38 +4,63 @@ const language = document.querySelector('.language')
 const languageTrigger = document.querySelector('#language-trigger')
 const languageMenu = document.querySelector('#language-menu')
 const languages = [...languageMenu.querySelectorAll('[role="menuitemradio"]')]
-const translatedLabels = document.querySelectorAll('[data-zh]')
+// English lives in the static pages. Load one local translation only when requested.
+const originals = new Map()
+for (const element of document.querySelectorAll('[data-i18n],[data-label],[data-alt]')) {
+  const {i18n, label, alt} = element.dataset
+  const attribute = label ? 'aria-label' : alt ? 'alt' : null
+  originals.set(element, {
+    key: i18n || label || alt,
+    attribute,
+    english: attribute ? element.getAttribute(attribute) : element.innerHTML
+  })
+}
+let messages = {}
+let requestedLanguage
 function remember(key, value) {
   try { localStorage.setItem('ct-site-' + key, value) } catch {}
 }
 
 function labelTheme() {
   const dark = root.dataset.theme === 'dark'
-  const label = root.lang === 'zh'
-    ? (dark ? '切换到浅色模式' : '切换到深色模式')
-    : (dark ? 'Switch to light mode' : 'Switch to dark mode')
+  const label = dark ? messages.lightMode || 'Switch to light mode' : messages.darkMode || 'Switch to dark mode'
   theme.title = label
   theme.setAttribute('aria-label', label)
   document.querySelector('[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--paper').trim()
 }
 
-function setLanguage(lang) {
-  root.lang = lang
-  for (const option of languages) option.setAttribute('aria-checked', String(option.lang === lang))
-  for (const element of translatedLabels) {
-    element.dataset.en ??= element.getAttribute('aria-label')
-    element.setAttribute('aria-label', element.dataset[lang])
+async function setLanguage(lang) {
+  if (!languages.some(option => option.lang === lang)) return
+  requestedLanguage = lang
+  if (lang === root.lang) return
+  let translation
+  try {
+    translation = lang === 'en' ? {} : (await import('./locales/' + lang + '.js')).default
+  } catch {
+    // The current page remains usable even if a language file is unavailable.
+    if (lang === requestedLanguage) openLanguages(languages.find(option => option.lang === lang))
+    return
   }
-  document.querySelectorAll('img[data-alt]').forEach(image => {
-    image.dataset.original ??= image.alt
-    image.alt = lang === 'zh' ? image.dataset.alt : image.dataset.original
-  })
+  if (lang !== requestedLanguage) return
+  messages = translation
+  for (const [element, {key, attribute, english}] of originals) {
+    const value = messages[key] ?? english
+    if (attribute) element.setAttribute(attribute, value)
+    else element.innerHTML = value
+  }
+  root.lang = lang
+  remember('lang', lang)
+  for (const option of languages) option.setAttribute('aria-checked', String(option.lang === lang))
+  if (!document.body.classList.contains('landing')) {
+    document.title = document.querySelector('nav [aria-current]').textContent + ' · Campus Tutor'
+  }
   labelTheme()
   language.dispatchEvent(new Event('change'))
 }
 
 theme.hidden = language.hidden = false
-setLanguage(languages.some(option => option.lang === root.lang) ? root.lang : 'en')
+labelTheme()
+try { setLanguage(localStorage.getItem('ct-site-lang')) } catch {}
 theme.addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
   remember('theme', root.dataset.theme)
@@ -57,10 +82,7 @@ languageTrigger.addEventListener('click', () => {
 })
 for (const option of languages) {
   option.addEventListener('click', () => {
-    if (option.lang !== root.lang) {
-      setLanguage(option.lang)
-      remember('lang', root.lang)
-    }
+    setLanguage(option.lang)
     closeLanguages(true)
   })
 }
@@ -105,19 +127,27 @@ async function showGitHubStars() {
     count.hidden = false
   }
   try {
-    const cached = JSON.parse(localStorage.getItem('ct-site-stars'))
+    const cached = JSON.parse(localStorage.getItem('ct-site-product-stars'))
+    if (cached?.stars === null && Date.now() - cached.time < 30 * 60 * 1000) return
     if (Number.isSafeInteger(cached?.stars) && cached.stars >= 0) {
       render(cached.stars)
       if (Date.now() - cached.time < 30 * 60 * 1000) return
     }
   } catch {}
   try {
-    const response = await fetch('https://api.github.com/repos/WINGS-UHM/CampusTutor', {referrerPolicy:'no-referrer'})
+    const response = await fetch('https://api.github.com/repos/WINGS-UHM/campus-tutor', {credentials:'omit', referrerPolicy:'no-referrer'})
+    // While the product is private, keep its link but omit the inaccessible count.
+    if (response.status === 404) {
+      count.hidden = true
+      count.textContent = ''
+      remember('product-stars', JSON.stringify({stars:null, time:Date.now()}))
+      return
+    }
     if (!response.ok) return
     const {stargazers_count: stars} = await response.json()
     if (!Number.isSafeInteger(stars) || stars < 0) return
     render(stars)
-    remember('stars', JSON.stringify({stars, time:Date.now()}))
+    remember('product-stars', JSON.stringify({stars, time:Date.now()}))
   } catch {
     // Keep the cached count or just the repository link when GitHub is unavailable.
   }
@@ -126,19 +156,85 @@ showGitHubStars()
 
 const like = $('.like-button')
 if (like) {
+  const endpoint = location.hostname === '127.0.0.1' || location.hostname === 'localhost'
+    ? 'http://127.0.0.1:8787/likes'
+    : 'https://campus-tutor-likes.wings-uhm.workers.dev/likes'
+  const keyName = 'ct-site-like-id'
+  const count = $('.like-count')
+  const summary = $('#like-summary')
+  let version = 0
+  let saving = false
+  let total
   let feedbackTimer
-  try {
-    like.setAttribute('aria-pressed', String(localStorage.getItem('ct-site-liked') === 'true'))
-  } catch {}
-  like.hidden = false
-  like.addEventListener('click', () => {
-    const liked = like.getAttribute('aria-pressed') !== 'true'
-    like.setAttribute('aria-pressed', String(liked))
-    remember('liked', liked)
+
+  function renderCount() {
+    if (total === undefined) return
+    count.textContent = total < 1000 ? total : new Intl.NumberFormat('en', {notation:'compact'}).format(total)
+    count.hidden = false
+    const description = (messages.totalLikes || 'Total likes') + ' ' + total.toLocaleString(root.lang)
+    if (summary.textContent !== description) summary.textContent = description
+  }
+  function feedback(error) {
+    like.classList.toggle('failed', error)
+    if (error) summary.textContent = $('.like-error').textContent
     like.classList.add('reacting')
     clearTimeout(feedbackTimer)
-    feedbackTimer = setTimeout(() => like.classList.remove('reacting'), 1400)
+    feedbackTimer = setTimeout(() => like.classList.remove('reacting'), error ? 3000 : 1400)
+  }
+
+  async function sync(method = 'GET') {
+    if (saving) return
+    const write = method !== 'GET'
+    const current = ++version
+    if (write) {
+      saving = true
+      like.setAttribute('aria-busy', 'true')
+    }
+    try {
+      let key
+      try { key = localStorage.getItem(keyName) } catch {}
+      if (write && !key) {
+        key = crypto.randomUUID()
+        localStorage.setItem(keyName, key)
+      }
+      const response = await fetch(endpoint, {
+        method, headers:key ? {'X-Like-Key':key} : {},
+        credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(8000)
+      })
+      if (!response.ok) throw new Error('Like service unavailable')
+      const state = await response.json()
+      if (current !== version) return
+      if (!Number.isSafeInteger(state.count) || state.count < 0 || typeof state.liked !== 'boolean') {
+        throw new Error('Invalid like response')
+      }
+      total = state.count
+      like.setAttribute('aria-pressed', String(state.liked))
+      renderCount()
+      if (write) {
+        remember('liked', state.liked)
+        feedback(false)
+      }
+    } catch {
+      // Don't invent a total when offline or report success for an unconfirmed write.
+      if (write) feedback(true)
+    } finally {
+      if (write) {
+        saving = false
+        like.removeAttribute('aria-busy')
+      }
+    }
+  }
+
+  like.hidden = false
+  like.addEventListener('click', () => sync(like.getAttribute('aria-pressed') === 'true' ? 'DELETE' : 'PUT'))
+  language.addEventListener('change', renderCount)
+  window.addEventListener('storage', event => {
+    if (event.key === 'ct-site-liked' || event.key === keyName) sync()
   })
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) sync() })
+  window.addEventListener('pageshow', event => { if (event.persisted) sync() })
+  setInterval(() => { if (!document.hidden) sync() }, 60000)
+  sync()
 }
 
 for (const link of all('a.expand')) {
@@ -147,7 +243,7 @@ for (const link of all('a.expand')) {
     event.preventDefault()
     const source = link.querySelector('img') || hero.querySelector('[aria-hidden=false] img')
     enlarged.src = source.currentSrc || source.src
-    enlarged.alt = source.alt || (root.lang === 'zh' ? '校园拼贴画' : 'Campus collage')
+    enlarged.alt = source.alt || messages.collage || 'Campus collage'
     viewer.showModal()
   })
 }
@@ -261,7 +357,8 @@ if ($('.picker')) {
 }
 if ($('.chapters')) {
   const chapters = all('.manual article')
-  const searchable = chapters.map(chapter => [...chapter.querySelectorAll('h1,h2,p,li')].map(el => el.textContent).join(' ').toLowerCase())
+  const indexChapters = () => chapters.map(chapter => chapter.textContent.toLowerCase())
+  let searchable = indexChapters()
   const menuLinks = all('.chapters a')
   const search = $('.search input')
   const toggle = $('.contents')
@@ -308,7 +405,6 @@ if ($('.chapters')) {
     for (const heading of [active,...subtitles]) {
       const link = document.createElement('a')
       link.href = '#'+heading.id
-      link.innerHTML = heading===active ? '<span lang="en">Overview</span><span lang="zh">概览</span>' : heading.innerHTML
       toc.append(link)
     }
     title()
@@ -320,8 +416,10 @@ if ($('.chapters')) {
     updateOutline()
   }
   function title() {
-    document.title = active.querySelector('h1').innerText.trim()+' · Campus Tutor'
-    search.placeholder = root.lang==='zh'?'搜索指南':'Search guides'
+    document.title = active.querySelector('h1').textContent.trim()+' · Campus Tutor'
+    search.placeholder = messages.search || 'Search guides'
+    toc.firstElementChild.textContent = messages.chapterOverview || 'Overview'
+    subtitles.forEach((heading, i) => { toc.children[i+1].textContent = heading.textContent })
   }
   toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'))
   search.addEventListener('input',filter)
@@ -346,7 +444,15 @@ if ($('.chapters')) {
       showChapter(true)
     }
   })
-  language.addEventListener('change',title)
+  language.addEventListener('change', () => {
+    searchable = indexChapters()
+    search.value = ''
+    filter()
+    title()
+    updateOutline()
+    const anchor = document.getElementById(location.hash.slice(1))
+    if (subtitles.includes(anchor)) anchor.scrollIntoView()
+  })
   window.addEventListener('hashchange',()=>showChapter(true))
   window.addEventListener('scroll',updateOutline,{passive:true})
   window.addEventListener('resize',updateOutline)
