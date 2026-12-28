@@ -97,6 +97,33 @@ const enlarged = viewer.querySelector('img')
 const hero = $('.hero-card')
 const caption = $('.card-tools a')
 
+async function showGitHubStars() {
+  const count = $('#star-count')
+  if (!count) return
+  function render(stars) {
+    count.textContent = stars < 1000 ? stars : new Intl.NumberFormat('en', {notation:'compact'}).format(stars)
+    count.hidden = false
+  }
+  try {
+    const cached = JSON.parse(localStorage.getItem('ct-site-stars'))
+    if (Number.isSafeInteger(cached?.stars) && cached.stars >= 0) {
+      render(cached.stars)
+      if (Date.now() - cached.time < 30 * 60 * 1000) return
+    }
+  } catch {}
+  try {
+    const response = await fetch('https://api.github.com/repos/WINGS-UHM/CampusTutor', {referrerPolicy:'no-referrer'})
+    if (!response.ok) return
+    const {stargazers_count: stars} = await response.json()
+    if (!Number.isSafeInteger(stars) || stars < 0) return
+    render(stars)
+    remember('stars', JSON.stringify({stars, time:Date.now()}))
+  } catch {
+    // Keep the cached count or just the repository link when GitHub is unavailable.
+  }
+}
+showGitHubStars()
+
 const like = $('.like-button')
 if (like) {
   let feedbackTimer

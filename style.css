@@ -91,6 +91,45 @@ nav a[aria-current] { font-weight: 600 }
 .actions { justify-self: end }
 .icon-link { padding: 8px; justify-content: center }
 .icon-link svg { width: 19px; height: 19px }
+.github-star {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-width:102px; height:36px; margin-right:6px; padding-inline:14px;
+  border:1px solid #1722341c; border-radius:30px;
+  color:var(--ink); background:linear-gradient(white,#fafbfd);
+  box-shadow:0 1px 2px #1722340a; line-height:1; font-weight:400; white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+}
+[data-theme=dark] .github-star {
+  background:linear-gradient(#27322f,#1d2623); border-color:var(--line);
+}
+#star-count { color:var(--body); font-variant-numeric:tabular-nums }
+.star-icon { position:relative; width:16px; height:16px }
+.star-icon svg { position:absolute; inset:0; width:100%; height:100% }
+.star-icon svg:last-child { opacity:0; transform:rotate(-30deg) scale(.55) }
+.star-icon::before,.star-icon::after {
+  content:""; position:absolute; width:7px; height:7px;
+  background:currentColor; opacity:0; transform:scale(0);
+  clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);
+}
+.star-icon::before { top:-5px; right:-6px }
+.star-icon::after { bottom:-3px; left:-5px; width:5px; height:5px }
+.github-star:is(:hover,:focus-visible) { box-shadow:0 6px 16px -6px #14213329 }
+.github-star:is(:hover,:focus-visible) .star-icon svg:first-child { opacity:0; transform:rotate(24deg) scale(.6) }
+.github-star:is(:hover,:focus-visible) .star-icon svg:last-child { opacity:1; transform:none }
+.github-star:is(:hover,:focus-visible) .star-icon::before,
+.github-star:is(:hover,:focus-visible) .star-icon::after { opacity:.55; transform:none }
+.github-star:active { transform:scale(.97) }
+@media (prefers-reduced-motion:no-preference) {
+  .github-star { transition:box-shadow .2s,transform .15s }
+  .star-icon svg { transition:opacity .14s,transform .22s cubic-bezier(.2,.9,.4,1.45) }
+  .github-star:is(:hover,:focus-visible) .star-icon::before,
+  .github-star:is(:hover,:focus-visible) .star-icon::after { animation:twinkle .85s ease-in-out infinite alternate }
+  .github-star:is(:hover,:focus-visible) .star-icon::after { animation-delay:-.55s }
+}
+@keyframes twinkle {
+  from { opacity:.25; transform:scale(.5) rotate(-20deg) }
+  to { opacity:.65; transform:scale(1.1) rotate(10deg) }
+}
 .language { position:relative; margin-left:7px; user-select:none }
 .language button { -webkit-tap-highlight-color:transparent }
 #language-trigger {
@@ -123,7 +162,7 @@ nav a[aria-current] { font-weight: 600 }
   #language-trigger:hover, #language-menu button:hover { background:var(--soft); color:var(--ink) }
 }
 @media (hover:none) {
-  #language-trigger { height:40px }
+  #language-trigger,.github-star { height:40px }
   #language-menu button { min-height:44px }
 }
 @media (prefers-reduced-motion:no-preference) {
@@ -601,6 +640,7 @@ footer a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
   .brand { gap:6px; font-size:20px }
   .brand img { width:29px }
   .actions { gap:0 }
+  .github-star { min-width:84px; padding-inline:9px; gap:6px; margin-right:3px; font-size:13px }
   .icon-link { padding:8px }
   .language { margin-left:4px }
   #language-trigger { padding-inline:7px; gap:4px }
@@ -608,8 +648,18 @@ footer a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
   nav a { padding:7px 8px }
   .quick-start main { width:89% }
 }
-@media(max-width:375px) {
+@media(max-width:429px) {
   #language-trigger span { display:none }
+}
+@media(max-width:389px) {
+  .brand { font-size:18px }
+  .brand img { width:26px }
+}
+@media(max-width:374px) {
+  .github-star { min-width:36px; padding-inline:8px; margin-right:0 }
+  .github-star > span:not(.star-icon) { display:none }
+}
+@media(max-width:375px) {
   nav a { font-size:12px; padding:6px 5px }
   footer { font-size:12px }
   .dot { margin-inline:2px }
