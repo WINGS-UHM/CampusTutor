@@ -1,6 +1,9 @@
 const root = document.documentElement
 const theme = document.querySelector('#theme')
-const language = document.querySelector('.language select')
+const language = document.querySelector('.language')
+const languageTrigger = document.querySelector('#language-trigger')
+const languageMenu = document.querySelector('#language-menu')
+const languages = [...languageMenu.querySelectorAll('[role="menuitemradio"]')]
 const translatedLabels = document.querySelectorAll('[data-zh]')
 function remember(key, value) {
   try { localStorage.setItem('ct-site-' + key, value) } catch {}
@@ -17,7 +20,8 @@ function labelTheme() {
 }
 
 function setLanguage(lang) {
-  root.lang = language.value = lang
+  root.lang = lang
+  for (const option of languages) option.setAttribute('aria-checked', String(option.lang === lang))
   for (const element of translatedLabels) {
     element.dataset.en ??= element.getAttribute('aria-label')
     element.setAttribute('aria-label', element.dataset[lang])
@@ -27,19 +31,63 @@ function setLanguage(lang) {
     image.alt = lang === 'zh' ? image.dataset.alt : image.dataset.original
   })
   labelTheme()
+  language.dispatchEvent(new Event('change'))
 }
 
-theme.hidden = language.parentElement.hidden = false
-setLanguage(root.lang)
+theme.hidden = language.hidden = false
+setLanguage(languages.some(option => option.lang === root.lang) ? root.lang : 'en')
 theme.addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
   remember('theme', root.dataset.theme)
   labelTheme()
 })
-language.addEventListener('change', () => {
-  setLanguage(language.value)
-  remember('lang', root.lang)
+function openLanguages(option) {
+  languageMenu.hidden = false
+  languageTrigger.setAttribute('aria-expanded', 'true')
+  option.focus({preventScroll:true})
+}
+function closeLanguages(restoreFocus = false) {
+  languageMenu.hidden = true
+  languageTrigger.setAttribute('aria-expanded', 'false')
+  if (restoreFocus) languageTrigger.focus({preventScroll:true})
+}
+languageTrigger.addEventListener('click', () => {
+  if (languageMenu.hidden) openLanguages(languages.find(option => option.lang === root.lang))
+  else closeLanguages()
 })
+for (const option of languages) {
+  option.addEventListener('click', () => {
+    if (option.lang !== root.lang) {
+      setLanguage(option.lang)
+      remember('lang', root.lang)
+    }
+    closeLanguages(true)
+  })
+}
+language.addEventListener('keydown', event => {
+  const {key} = event
+  if (key === 'ArrowDown' || key === 'ArrowUp') {
+    event.preventDefault()
+    const step = key === 'ArrowDown' ? 1 : -1
+    const index = languages.indexOf(event.target)
+    const next = index === -1 ? (step === 1 ? 0 : -1) : (index + step) % languages.length
+    openLanguages(languages.at(next))
+  } else if (!languageMenu.hidden) {
+    if (key === 'Home' || key === 'End') {
+      event.preventDefault()
+      openLanguages(languages.at(key === 'Home' ? 0 : -1))
+    } else if (key === 'Escape' || key === 'Tab') {
+      // Escape belongs to this menu, not the Quick start search field.
+      event.stopPropagation()
+      closeLanguages(true)
+    }
+  }
+})
+function dismissLanguages(event) {
+  if (!languageMenu.hidden && !language.contains(event.target)) closeLanguages()
+}
+document.addEventListener('pointerdown', dismissLanguages)
+document.addEventListener('focusin', dismissLanguages)
 
 const $ = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
