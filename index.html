@@ -9,7 +9,8 @@
   <link rel="canonical" href="https://wings-uhm.github.io/CampusTutor/">
   <meta property="og:title" content="Campus Tutor · WINGS-UHM">
   <meta property="og:description" content="Explore Campus Tutor courses, readings, calendars, and grade analysis for students and instructors.">
-  <meta property="og:image" content="https://wings-uhm.github.io/CampusTutor/screens/overview.webp">
+  <meta property="og:image" content="https://wings-uhm.github.io/CampusTutor/screens/today.webp">
+  <meta property="og:image:alt" content="Campus Tutor showing today’s schedule, an upcoming deadline, and personal study tasks.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="./mark.svg">
   <script>
@@ -72,7 +73,9 @@
   <main id="main" tabindex="-1">
 
     <section class="intro" aria-labelledby="masthead">
-      <h1 id="masthead"><span>Campus Tutor</span></h1>
+      <h1 id="masthead" lang="en">Campus <span>Tutor<svg viewBox="0 0 210 24" fill="currentColor" aria-hidden="true">
+        <path d="M1 14Q49 1 105 15Q157 1 209 13C173 9 136 12 105 21C70 11 38 11 1 14Z"/>
+      </svg></span></h1>
       <div class="hero">
         <div class="welcome">
           <p class="lead"><span lang="en">A study companion for your courses, from the first reading to the final exam.</span><span lang="zh">从第一篇讲义到期末考试，陪你学好每一门课。</span></p>
@@ -85,15 +88,15 @@
           <div class="shortcuts"><a href="quick-start/"><strong><span lang="en">Quick start</span><span lang="zh">快速入门</span><svg aria-hidden="true"><use href="#ic-right"/></svg></strong><small><span lang="en">Join your first class</span><span lang="zh">加入第一门课</span></small></a><a href="features/"><strong><span lang="en">Features</span><span lang="zh">功能一览</span><svg aria-hidden="true"><use href="#ic-right"/></svg></strong><small><span lang="en">Explore the app</span><span lang="zh">浏览应用界面</span></small></a><a href="contribute/"><strong><span lang="en">Contribute</span><span lang="zh">参与贡献</span><svg aria-hidden="true"><use href="#ic-right"/></svg></strong><small><span lang="en">Help improve the site</span><span lang="zh">一起完善网站</span></small></a></div>
         </div>
         <div class="showcase">
-          <button class="foil hero-card" type="button" aria-pressed="false" aria-label="Flip course preview" data-zh="翻转课程界面卡片">
+          <button class="foil hero-card" type="button" aria-pressed="false" aria-label="Flip student workspace preview" data-zh="翻转学生工作台预览">
             <span class="tilt"><span class="turn">
-              <span class="face front"><img src="screens/overview.webp" width="2006" height="1284" alt="Discrete Mathematics course overview" data-alt="离散数学课程概览" fetchpriority="high"></span>
+              <span class="face front"><img src="screens/today.webp" width="2006" height="1284" alt="Today in Campus Tutor with a weekly calendar, schedule, and study tasks" data-alt="Campus Tutor 今日工作台，包含周历、日程和学习待办" fetchpriority="high"></span>
               <span class="face back"><img src="campus-zine.webp" width="1120" height="631" alt=""></span>
             </span></span>
           </button>
           <div class="card-tools">
             <button class="flip-control" type="button"><svg aria-hidden="true"><use href="#ic-flip"/></svg><span lang="en">Flip card</span><span lang="zh">翻转卡片</span></button>
-            <a class="expand" href="screens/overview.webp"><svg aria-hidden="true"><use href="#ic-zoom"/></svg><span lang="en">Enlarge</span><span lang="zh">放大查看</span></a>
+            <a class="expand" href="screens/today.webp"><svg aria-hidden="true"><use href="#ic-zoom"/></svg><span lang="en">Enlarge</span><span lang="zh">放大查看</span></a>
           </div>
         </div>
       </div>
@@ -102,11 +105,11 @@
     <section class="story" id="calendar">
       <div class="story-text">
         <span class="kicker"><svg aria-hidden="true"><use href="#ic-calendar"/></svg><span lang="en">Calendar</span><span lang="zh">日历</span></span>
-        <h2><span lang="en">Your week at a glance</span><span lang="zh">一周安排，一目了然</span></h2>
-        <p><span lang="en">See classes, study groups, and deadlines on the same calendar. Pick a day to add a task or set a reminder before class.</span><span lang="zh">课程、学习小组和截止日期都在同一张日历里。选中某一天，添加待办事项或设置课前提醒。</span></p>
+        <h2><span lang="en">Your month at a glance</span><span lang="zh">整月安排，一目了然</span></h2>
+        <p><span lang="en">See classes, study groups, and deadlines together. Pick a day to check your schedule or add a task.</span><span lang="zh">在同一张月历上查看课程、学习小组和截止日期。点选一天，查看日程或添加待办。</span></p>
         <a class="text-link" href="features/#calendar"><span lang="en">See the full calendar</span><span lang="zh">查看完整日历</span><svg aria-hidden="true"><use href="#ic-right"/></svg></a>
       </div>
-      <div class="visual"><a class="expand agenda" href="screens/agenda.webp" aria-label="Enlarge weekly schedule and tasks" data-zh="放大每周安排与待办事项"><img src="screens/agenda.webp" width="1218" height="730" alt="weekly schedule and tasks" data-alt="每周安排与待办事项" loading="lazy"><span class="zoom"><svg aria-hidden="true"><use href="#ic-zoom"/></svg></span></a></div>
+      <div class="visual"><a class="expand month" href="screens/month.webp" aria-label="Enlarge monthly calendar and study tasks" data-zh="放大月历与学习待办"><img src="screens/month.webp" width="1522" height="794" alt="monthly calendar and study tasks" data-alt="月历与学习待办" loading="lazy"><span class="zoom"><svg aria-hidden="true"><use href="#ic-zoom"/></svg></span></a></div>
     </section>
 
     <section class="story" id="grades">
@@ -116,33 +119,33 @@
         <p><span lang="en">Follow your scores across assignments. Select a point to see the result, then check how much homework, quizzes, and exams count toward your grade.</span><span lang="zh">沿成绩曲线查看每次作答。选中一个数据点，查看本次得分，再对照作业、测验和考试各自的权重。</span></p>
         <a class="text-link" href="quick-start/#grades"><span lang="en">Read the grade guide</span><span lang="zh">阅读成绩指南</span><svg aria-hidden="true"><use href="#ic-right"/></svg></a>
       </div>
-      <div class="visual"><a class="expand report" href="screens/report.webp" aria-label="Enlarge grade analysis and score trend" data-zh="放大成绩分析与得分趋势"><img src="screens/report.webp" width="1389" height="1104" alt="grade analysis and score trend" data-alt="成绩分析与得分趋势" loading="lazy"><span class="zoom"><svg aria-hidden="true"><use href="#ic-zoom"/></svg></span></a></div>
+      <div class="visual"><a class="expand report" href="screens/report.webp" aria-label="Enlarge grade analysis and score trend" data-zh="放大成绩分析与得分趋势"><img src="screens/report.webp" width="1523" height="1210" alt="grade analysis and score trend" data-alt="成绩分析与得分趋势" loading="lazy"><span class="zoom"><svg aria-hidden="true"><use href="#ic-zoom"/></svg></span></a></div>
     </section>
 
     <section class="story" id="library">
       <div class="story-text">
         <span class="kicker"><svg aria-hidden="true"><use href="#ic-cards"/></svg><span lang="en">Course library</span><span lang="zh">课程库</span></span>
         <h2><span lang="en">A card for every class</span><span lang="zh">一门课，一张卡</span></h2>
-        <p><span lang="en">Tilt a card to catch the light, then tap to reveal a study note. In the app, each card takes you straight to your course.</span><span lang="zh">移过卡面，看光泽随指针流动。点按这里的卡片可翻到背面，阅读知识点。在应用中，点按课程卡就能回到该课程。</span></p>
+        <p><span lang="en">Tilt a card to catch the light, then tap to reveal a study tip. In the app, each card takes you straight to your course.</span><span lang="zh">移过卡面，看光泽随指针流动。点按这里的卡片可翻到背面，阅读学习建议。在应用中，点按课程卡就能回到该课程。</span></p>
         <a class="text-link" href="features/#library"><span lang="en">Explore the library</span><span lang="zh">浏览课程库</span><svg aria-hidden="true"><use href="#ic-right"/></svg></a>
       </div>
       <div class="visual"><div class="deck">
-          <button class="foil study" type="button" aria-pressed="false" aria-label="Flip ECE 260 course card" data-zh="翻转 ECE 260 课程卡">
+          <button class="foil study" type="button" aria-pressed="false" aria-label="Flip the lecture card" data-zh="翻转讲座卡片">
             <span class="tilt"><span class="turn">
-              <span class="face front"><img src="screens/card0.webp" alt="ECE 260 · Digital design" width="549" height="539" loading="lazy"></span>
-              <span class="face back"><small>ECE 260</small><strong><span lang="en">Digital design</span><span lang="zh">数字设计</span></strong><span><span lang="en">An AND gate outputs 1 only when every input is 1.</span><span lang="zh">只有所有输入均为 1，与门才会输出 1。</span></span></span>
+              <span class="face front"><img src="screens/card0.webp" alt="Course 01 · Lecture" data-alt="示例课程 01 · 讲座" width="549" height="530" loading="lazy"></span>
+              <span class="face back"><small>Course 01</small><strong><span lang="en">Lecture</span><span lang="zh">讲座</span></strong><span><span lang="en">After class, close your notes and recall three key ideas.</span><span lang="zh">课后合上笔记，试着回忆三个要点。</span></span></span>
             </span></span>
           </button>
-          <button class="foil study" type="button" aria-pressed="false" aria-label="Flip ECE 362 course card" data-zh="翻转 ECE 362 课程卡">
+          <button class="foil study" type="button" aria-pressed="false" aria-label="Flip the seminar card" data-zh="翻转研讨课卡片">
             <span class="tilt"><span class="turn">
-              <span class="face front"><img src="screens/card1.webp" alt="ECE 362 · Discrete mathematics" width="549" height="539" loading="lazy"></span>
-              <span class="face back"><small>ECE 362</small><strong><span lang="en">Discrete mathematics</span><span lang="zh">离散数学</span></strong><span><span lang="en">A tree is a connected graph with no cycles.</span><span lang="zh">树是一种连通且无环的图。</span></span></span>
+              <span class="face front"><img src="screens/card1.webp" alt="Course 02 · Seminar" data-alt="示例课程 02 · 研讨课" width="547" height="530" loading="lazy"></span>
+              <span class="face back"><small>Course 02</small><strong><span lang="en">Seminar</span><span lang="zh">研讨课</span></strong><span><span lang="en">Bring one question and a passage that prompted it.</span><span lang="zh">带着一个问题参加讨论，并标出引发问题的原文。</span></span></span>
             </span></span>
           </button>
-          <button class="foil study" type="button" aria-pressed="false" aria-label="Flip ECE 668 course card" data-zh="翻转 ECE 668 课程卡">
+          <button class="foil study" type="button" aria-pressed="false" aria-label="Flip the workshop card" data-zh="翻转工作坊卡片">
             <span class="tilt"><span class="turn">
-              <span class="face front"><img src="screens/card2.webp" alt="ECE 668 · Networks" width="549" height="539" loading="lazy"></span>
-              <span class="face back"><small>ECE 668</small><strong><span lang="en">Networks</span><span lang="zh">通信网络</span></strong><span><span lang="en">Throughput measures data delivered per unit of time.</span><span lang="zh">吞吐量衡量单位时间内传输的数据量。</span></span></span>
+              <span class="face front"><img src="screens/card2.webp" alt="Course 03 · Workshop" data-alt="示例课程 03 · 工作坊" width="549" height="530" loading="lazy"></span>
+              <span class="face back"><small>Course 03</small><strong><span lang="en">Workshop</span><span lang="zh">工作坊</span></strong><span><span lang="en">Try a new example without looking at the solution.</span><span lang="zh">先不看答案，自己动手试一个新例子。</span></span></span>
             </span></span>
           </button>
           <span class="sr-only" aria-live="polite"></span>

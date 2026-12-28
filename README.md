@@ -31,4 +31,4 @@ GitHub Pages serves the root of `main`. Keep asset paths relative so links work 
 - `quick-start/`, `features/` and `contribute/` each have an independent page.
 - `style.css` and `site.js` are shared across all four pages.
 - `screens/` contains the synthetic workspace captures.
-- [Newsreader](https://github.com/google/fonts/tree/main/ofl/newsreader) and [Playball](https://github.com/google/fonts/tree/main/ofl/playball) are served locally under the [Newsreader license](fonts/newsreader-OFL.txt) and [Playball license](fonts/playball-OFL.txt).
+- The wordmark and editorial text use [Newsreader](https://github.com/google/fonts/tree/main/ofl/newsreader), served locally under the [SIL Open Font License](fonts/newsreader-OFL.txt).

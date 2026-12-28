@@ -1,9 +1,9 @@
 @font-face{font-family:Newsreader;src:url(fonts/newsreader.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Newsreader;src:url(fonts/newsreader-italic.woff2) format("woff2");font-style:italic;font-display:swap}
-@font-face{font-family:Playball;src:url(fonts/playball.woff2) format("woff2");font-display:swap}
 :root {
   --paper: #fbfaf5;
-  --gold: #e28a35;
+  --gold: #eda342;
+  --pine: #123e35;
   --ink: #191e1c;
   --body: #555b5a;
   --line: #d9d9cf;
@@ -25,6 +25,7 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --paper: #121917;
+  --pine: #e3f2e9;
   --ink: #f2f5f3;
   --body: #bfcbc6;
   --line: #394843;
@@ -126,18 +127,20 @@ footer a:hover,.inline-actions a:hover,.card-tools :is(button,a):hover { color: 
 /* Landing */
 .landing { background: radial-gradient(ellipse 40% 340px at 59% 340px, #63ab9210, transparent),radial-gradient(ellipse 37% 280px at 29% 340px, #f9c77311, transparent) }
 .intro { padding: clamp(32px,3.3vw,54px) 0 clamp(74px,7vw,102px) }
-#masthead { font: 400 clamp(80px,7.4vw,112px)/1.2 Playball,cursive; text-align: center; letter-spacing: -.03em }
-#masthead span {
-  display: inline-block; padding: 0 .14em .08em;
-  color: var(--teal);
-  background: linear-gradient(108deg,var(--teal) 15%,#318577 49%,#d6a053 66%,var(--gold) 84%);
-  background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+#masthead {
+  font: 530 clamp(76px,7vw,106px)/1.14 var(--head);
+  letter-spacing: -.037em;
+  text-align: center;
+  color: var(--pine);
+  padding-top: .21em;
 }
+#masthead span { position:relative; font-weight:400; font-style:italic; color:var(--teal) }
+#masthead svg { position:absolute; left:0; bottom:-.025em; width:100%; height:.24em; color:var(--gold) }
 .hero { display: grid; grid-template-columns: 1fr .98fr; align-items: center; gap: 7.5%; margin-top: clamp(32px,3.3vw,58px) }
 .hero > *, .story > *, .screen > * { min-width: 0 }
 .welcome { padding-bottom: 18px }
 .lead { font: italic 400 clamp(23px,2.05vw,30px)/1.46 var(--head); color: var(--ink); letter-spacing: -.016em; max-width: 560px }
-.lead:lang(zh) { font: 500 26px/1.55 var(--head) }
+.lead:lang(zh) { font: 500 26px/1.55 var(--head); word-break:keep-all; overflow-wrap:anywhere }
 .inline-links { margin: 13px 0 27px; line-height: 1.95; font-size: clamp(15px,1.23vw,17px) }
 .inline-links a { color: var(--teal); border-bottom: 1px dashed color-mix(in srgb,var(--teal) 50%,transparent); padding-bottom: 3px }
 .inline-links a:hover { border-bottom-style: solid }
@@ -172,7 +175,7 @@ footer a:hover,.inline-actions a:hover,.card-tools :is(button,a):hover { color: 
 .expand:has(img) { position:relative; display:block; overflow:hidden; border-radius:14px; box-shadow:0 17px 40px -13px #1b38322e, 0 2px 8px #292e2a0a,0 0 0 1px #646f7126; cursor:zoom-in }
 .expand img { width:100% }
 .expand.report { max-width: 500px; border-radius: 3.2% / 4% }
-.expand.agenda { border-radius: 2.7% / 4.5% }
+.expand.month { border-radius: 2.7% / 4.5% }
 .zoom,.close,.paging a { display:grid; place-items:center; width:36px; height:36px; background:var(--paper); color:var(--ink); border-radius:50%; border:1px solid var(--line) }
 .zoom { position:absolute; bottom:13px; right:13px; opacity:0; box-shadow:0 3px 12px #12271f24 }
 .expand:hover .zoom,.expand:focus-visible .zoom { opacity:1 }
@@ -221,7 +224,7 @@ footer a:hover,.inline-actions a:hover,.card-tools :is(button,a):hover { color: 
   100% {background-position:center,100% 100%;opacity:0}
 }
 .deck { width:100%; display:flex; align-items:center; justify-content:center; padding-block: 7% 5%; isolation:isolate }
-.study { --r:5%; width:45%; flex:none; aspect-ratio: 1.016; font-size:clamp(11px,1.14vw,16px) }
+.study { --r:5%; width:45%; flex:none; aspect-ratio: 1.034; font-size:clamp(11px,1.14vw,16px) }
 .study:nth-child(1) { --z:-10deg; margin-right:-17% }
 .study:nth-child(2) { z-index:1; top:-16px }
 .study:nth-child(3) { --z:10deg; margin-left:-17% }
@@ -356,7 +359,7 @@ footer a:hover,.inline-actions a:hover,.card-tools :is(button,a):hover { color: 
   main,footer,.quick-start main,.quick-start footer { width:min(90%,560px) }
   .intro { padding-block:24px 44px }
   .hero,.story,.story:nth-of-type(odd),.quick-start main,.choices { display:flex; flex-direction:column; align-items:stretch; gap:24px }
-  #masthead { font-size:clamp(46px,14.7vw,78px) }
+  #masthead { font-size:clamp(40px,13.4vw,74px) }
   .hero { margin-top:17px }
   .welcome { padding:0; text-align:center }
   .lead { font-size:clamp(21px,5.7vw,25px); line-height:1.4; text-wrap:balance }
@@ -439,7 +442,6 @@ footer a:hover,.inline-actions a:hover,.card-tools :is(button,a):hover { color: 
   .foil .face::after,.foil .face::before { display:none; animation:none }
   .foil { --rest:0deg; --rx:0deg }
 }
-@media(forced-colors:active) { #masthead span { -webkit-text-fill-color:currentColor } }
 #viewer img { cursor:zoom-in }
 #viewer.closer img { max-width:none; max-height:none; cursor:zoom-out }
 @media(hover:hover) {
