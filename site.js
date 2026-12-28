@@ -68,6 +68,19 @@ viewer.addEventListener('close', () => {
   enlarged.removeAttribute('src')
 })
 
+const contactPanel = $('#contact-panel')
+if (contactPanel?.showModal) {
+  $('.contact-slot').hidden = false
+  $('#contact-fallback').hidden = true
+  $('.contact-button').addEventListener('click', () => contactPanel.showModal())
+  contactPanel.addEventListener('click', event => {
+    if (event.target !== contactPanel) return
+    const rect = contactPanel.getBoundingClientRect()
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) contactPanel.close()
+  })
+}
+
 // Leave the button still while its two inner layers tilt and flip independently.
 function flip(card, back) {
   card.setAttribute('aria-pressed', String(back))
