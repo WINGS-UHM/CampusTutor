@@ -115,10 +115,10 @@ img { max-width: 100%; display: block; height: auto }
 :root[lang=zh] h2 { font-size: 34px }
 footer { font-size: 14px; border-top: 1px solid var(--rule); padding: 24px 0 30px; justify-content: space-between; color: var(--body) }
 .dot { margin: 0 5px }
-footer a, .text-link, .inline-actions a { display: inline-flex; align-items:center; gap: 5px }
+footer a, .text-link { display: inline-flex; align-items:center; gap: 5px }
 footer svg { width: 15px; height: 15px }
 footer > a svg { transform: rotate(180deg) }
-footer a:hover,.inline-actions a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
+footer a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
 .text-link { gap: 9px; color: var(--teal); font-size: 15px; font-weight: 550 }
 .text-link:hover { text-decoration: underline; text-underline-offset: 4px }
 .text-link svg { width: 17px }
@@ -239,7 +239,7 @@ footer a:hover,.inline-actions a:hover,.card-tools :is(button,a):hover { color: 
 /* Screen gallery */
 .gallery-heading { text-align:center; margin:64px auto 30px }
 .gallery-heading p, .contrib-lead p { font-size:17px; margin-top:14px; line-height:1.75 }
-.picker,.paging,.inline-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
+.picker,.paging { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
 .picker { justify-content:center }
 .picker a { padding:7px 16px; font-size:15px; border-radius:9px; color:var(--body); font-weight:500 }
 .picker a:hover, .paging a:hover { background: var(--soft) }
@@ -295,9 +295,6 @@ footer a:hover,.inline-actions a:hover,.card-tools :is(button,a):hover { color: 
 /* Contribute */
 .contribute main { max-width:1060px }
 .contrib-lead { display:grid; grid-template-columns:1.6fr 1fr; align-items:center; gap:7%; margin:76px auto 48px }
-.inline-actions { gap:24px; margin-top:20px }
-.inline-actions a { font-size:14px; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:4px; font-weight:600 }
-.inline-actions svg { width:14px }
 /* From Uiverse.io by Li-Deheng - https://uiverse.io/Li-Deheng/dangerous-bulldog-28
    MIT License, Copyright (c) Li-Deheng, Li-Deheng (李德恒)
 
@@ -318,7 +315,8 @@ footer a:hover,.inline-actions a:hover,.card-tools :is(button,a):hover { color: 
    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
    THE SOFTWARE. */
-.contact-slot { display:flex; align-items:center; justify-content:flex-end; flex:none; width:185px; height:56px }
+.contact-slot { display:flex; align-items:center; height:56px; margin-top:16px }
+#contact-fallback { margin-top:20px }
 .contact-button:focus-visible { outline-width:2px; outline-offset:4px }
 .contact-button {
   --contact-bg:#f4f4f4;
@@ -381,7 +379,7 @@ footer a:hover,.inline-actions a:hover,.card-tools :is(button,a):hover { color: 
 #contact-panel p { margin:12px 0 18px; font-size:15px }
 #contact-panel a { color:var(--teal); border-top:1px solid var(--line); padding-block:12px; font-weight:550 }
 #contact-panel a:hover { text-decoration:underline; text-underline-offset:4px }
-.choices { display:grid; grid-template-columns:repeat(2,1fr); gap:24px }
+.choices { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; margin-bottom:48px }
 .choices article { display:flex; flex-direction:column; padding:30px; border:1px solid var(--line); border-radius:13px }
 .choices h2 { display:flex; align-items:center; gap:13px; font-size:30px }
 .choices h2 svg { width:26px; height:26px; color:var(--teal); margin-bottom:5px }
@@ -390,14 +388,6 @@ footer a:hover,.inline-actions a:hover,.card-tools :is(button,a):hover { color: 
 .choices li { padding-left:4px; margin-bottom:9px }
 .choices li::marker { color:var(--teal) }
 .choices .text-link { margin-top:auto }
-.contact-row {
-  display:flex; align-items:center; justify-content:space-between; gap:42px;
-  margin:24px 0 40px; padding:25px 30px; border-radius:13px;
-  background:color-mix(in srgb,var(--teal) 5%,var(--paper));
-}
-.contact-row h2, :root[lang=zh] .contact-row h2 { font-size:26px }
-.contact-row p { margin-top:6px; font-size:15px }
-#contact-fallback { flex:none }
 [data-theme=dark] .landscape { filter:drop-shadow(0 .5px .4px #f5ecd6ad) }
 
 @media(max-width:1100px) {
@@ -414,7 +404,6 @@ footer a:hover,.inline-actions a:hover,.card-tools :is(button,a):hover { color: 
   .quick-start main { grid-template-columns:minmax(212px,24%) minmax(0,1fr); width:92%; gap:6% }
   .outline { display:none }
   .manual h1 { margin-top:4px }
-  .inline-actions { gap:14px }
   .screen { grid-template-columns:31% 1fr; gap:4%; min-height:400px }
 }
 @media(max-width:900px) {
@@ -444,7 +433,6 @@ footer a:hover,.inline-actions a:hover,.card-tools :is(button,a):hover { color: 
   .choices { gap:16px }
   .choices article { padding:22px }
   .choices h2 { font-size:25px }
-  .contact-row { margin-top:16px; padding:22px; gap:24px }
 }
 @media(max-width:760px) {
   main,footer,.quick-start main,.quick-start footer { width:min(90%,560px) }
@@ -496,10 +484,7 @@ footer a:hover,.inline-actions a:hover,.card-tools :is(button,a):hover { color: 
   .manual h2 { font-size:25px; margin:32px 0 12px }
   .manual p,.manual ol { font-size:17px; line-height:1.72 }
   .neighbors { flex-wrap:wrap }
-  .choices { gap:18px }
-  .contact-row { flex-direction:column; align-items:flex-start; gap:12px; margin:18px 0 32px; padding-block:24px }
-  .contact-row h2, :root[lang=zh] .contact-row h2 { font-size:24px }
-  .contact-slot { justify-content:flex-start }
+  .choices { gap:18px; margin-bottom:32px }
   footer { font-size:13px }
 }
 @media(max-width:490px) {
@@ -514,8 +499,6 @@ footer a:hover,.inline-actions a:hover,.card-tools :is(button,a):hover { color: 
   nav { justify-content:space-between; justify-self:stretch; font-size:13px; gap:0 }
   nav a { padding:7px 8px }
   .quick-start main { width:89% }
-  .inline-actions { column-gap:12px; row-gap:6px }
-  .inline-actions a { font-size:13px }
 }
 @media(max-width:375px) {
   nav a { font-size:12px; padding:6px 5px }

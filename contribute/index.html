@@ -71,10 +71,24 @@
     <section class="contrib-lead">
       <div><h1><span lang="en">Contribute</span><span lang="zh">参与贡献</span></h1>
         <p><span lang="en">Help students find their way around Campus Tutor. Tell us where you got stuck, improve a guide, or fix the website.</span><span lang="zh">帮助新用户更快上手 Campus Tutor。你可以指出难懂的步骤，改进指南，或修复网站问题。</span></p>
-        <div class="inline-actions">
-          <a href="https://github.com/WINGS-UHM/CampusTutor/issues"><span lang="en">Browse issues</span><span lang="zh">查看已有问题</span><svg aria-hidden="true"><use href="#out"/></svg></a>
-          <a href="https://github.com/WINGS-UHM/CampusTutor"><span lang="en">Website on GitHub</span><span lang="zh">网站源码</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+        <!-- From Uiverse.io by Li-Deheng - https://uiverse.io/Li-Deheng/dangerous-bulldog-28
+             MIT License, Copyright (c) Li-Deheng, Li-Deheng (李德恒) -->
+        <div class="contact-slot" hidden>
+          <button type="button" class="contact-button" aria-label="Contact Campus Tutor on GitHub" data-zh="在 GitHub 上联系我们" aria-haspopup="dialog" aria-controls="contact-panel">
+            <span class="contact-avatar" aria-hidden="true">
+              <span class="contact-status"></span>
+              <span class="contact-portrait">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#000"><path d="M12,12.5c-3.04,0-5.5,1.73-5.5,3.5s2.46,3.5,5.5,3.5,5.5-1.73,5.5-3.5-2.46-3.5-5.5-3.5Zm0-.5c1.66,0,3-1.34,3-3s-1.34-3-3-3-3,1.34-3,3,1.34,3,3,3Z"/></svg>
+              </span>
+            </span>
+            <span class="contact-content" aria-hidden="true">
+              <span class="contact-name">Campus Tutor</span>
+              <span class="contact-label"><span lang="en">Contact</span><span lang="zh">联系我们</span><span class="contact-count">3</span></span>
+              <span class="contact-handle">@WINGS-UHM</span>
+            </span>
+          </button>
         </div>
+        <a id="contact-fallback" class="text-link" href="https://github.com/WINGS-UHM/CampusTutor/issues/new"><span lang="en">Report an issue</span><span lang="zh">反馈问题</span><svg aria-hidden="true"><use href="#out"/></svg></a>
       </div>
       <img class="landscape" src="../campus-zine.webp" width="1120" height="631" alt="">
     </section>
@@ -92,30 +106,6 @@
         <a class="text-link" href="https://github.com/WINGS-UHM/CampusTutor/blob/main/README.md"><span lang="en">Read the setup instructions</span><span lang="zh">查看开发说明</span><svg aria-hidden="true"><use href="#out"/></svg></a>
       </article>
     </div>
-    <section class="contact-row" aria-labelledby="contact-heading">
-      <div>
-        <h2 id="contact-heading"><span lang="en">Questions or feedback?</span><span lang="zh">有问题或建议？</span></h2>
-        <p><span lang="en">Open a public issue on GitHub. Ask your instructor privately about grades or enrollment.</span><span lang="zh">欢迎在 GitHub 公开提问或反馈。选课和成绩问题请私下联系任课教师。</span></p>
-      </div>
-      <!-- From Uiverse.io by Li-Deheng - https://uiverse.io/Li-Deheng/dangerous-bulldog-28
-           MIT License, Copyright (c) Li-Deheng, Li-Deheng (李德恒) -->
-      <div class="contact-slot" hidden>
-        <button type="button" class="contact-button" aria-label="Contact Campus Tutor on GitHub" data-zh="在 GitHub 上联系我们" aria-haspopup="dialog" aria-controls="contact-panel">
-          <span class="contact-avatar" aria-hidden="true">
-            <span class="contact-status"></span>
-            <span class="contact-portrait">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#000"><path d="M12,12.5c-3.04,0-5.5,1.73-5.5,3.5s2.46,3.5,5.5,3.5,5.5-1.73,5.5-3.5-2.46-3.5-5.5-3.5Zm0-.5c1.66,0,3-1.34,3-3s-1.34-3-3-3-3,1.34-3,3,1.34,3,3,3Z"/></svg>
-            </span>
-          </span>
-          <span class="contact-content" aria-hidden="true">
-            <span class="contact-name">Campus Tutor</span>
-            <span class="contact-label"><span lang="en">Contact</span><span lang="zh">联系我们</span><span class="contact-count">3</span></span>
-            <span class="contact-handle">@WINGS-UHM</span>
-          </span>
-        </button>
-      </div>
-      <a id="contact-fallback" class="text-link" href="https://github.com/WINGS-UHM/CampusTutor/issues/new"><span lang="en">Report an issue</span><span lang="zh">反馈问题</span><svg aria-hidden="true"><use href="#out"/></svg></a>
-    </section>
     <dialog id="contact-panel" aria-labelledby="contact-title" aria-describedby="contact-info">
       <form method="dialog">
         <h2 id="contact-title"><span lang="en">Contact the team</span><span lang="zh">联系团队</span></h2>
