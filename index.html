@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Tutor · WINGS-UHM</title>
+  <meta name="description" content="Get hints from course readings, check cited passages, and practice missed topics. Explore Campus Tutor with a sample problem and quick guides for students and instructors.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://wings-uhm.github.io/CampusTutor/">
+  <meta property="og:title" content="Campus Tutor · WINGS-UHM">
+  <meta property="og:description" content="Course-based tutoring, practice, and assessment for university students and instructors.">
+  <meta property="og:image" content="https://wings-uhm.github.io/CampusTutor/campus.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <script>
+    try {
+      if (localStorage.getItem('ct-site-theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+      if (localStorage.getItem('ct-site-lang') === 'zh') document.documentElement.lang = 'zh'
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#overview"><span lang="en">Skip to content</span><span lang="zh">跳到正文</span></a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 4v16m-6.5-6.5L12 20l6.5-6.5"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></symbol>
+  </svg>
+
+  <header>
+    <div class="bar">
+      <a class="brand" href="#overview"><img width="39" height="34" src="mark.svg" alt="">Campus Tutor</a>
+      <nav aria-label="On this page" data-zh="本页导航">
+        <a href="#overview" aria-current="location"><span lang="en">Overview</span><span lang="zh">首页</span></a>
+        <a href="#start"><span lang="en">Quick start</span><span lang="zh">快速入门</span></a>
+        <a href="#demo"><span lang="en">Tutor demo</span><span lang="zh">答疑示例</span></a>
+        <a href="#faq"><span lang="en">FAQ</span><span lang="zh">常见问题</span></a>
+      </nav>
+      <div class="actions">
+        <a class="icon-link" href="https://github.com/WINGS-UHM/CampusTutor" aria-label="Website on GitHub" data-zh="在 GitHub 查看网站源码" title="GitHub">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.24c-3.21.7-3.89-1.36-3.89-1.36-.53-1.33-1.29-1.68-1.29-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.19a10.98 10.98 0 0 1 5.78 0c2.2-1.5 3.16-1.19 3.16-1.19.64 1.59.24 2.77.12 3.06.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.26 5.69.42.36.78 1.06.78 2.14v3.25c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
+        </a>
+        <button class="icon-link" id="theme" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="sun"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/></svg>
+          <svg aria-hidden="true" class="moon" viewBox="0 0 24 24"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/></svg>
+        </button>
+        <label class="language" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></svg>
+          <span lang="en">English</span><span lang="zh">中文</span>
+          <svg aria-hidden="true"><use href="#chevron"/></svg>
+          <select aria-label="Language" data-zh="语言">
+            <option value="en" lang="en">English</option>
+            <option value="zh" lang="zh">简体中文</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="overview" aria-labelledby="title">
+      <div>
+        <h1 id="title">Campus Tutor</h1>
+        <p lang="en">Get hints from the readings your instructor shares. Check the cited passage, try a similar problem, and track your progress.</p>
+        <p lang="zh">解题遇到困难时，Tutor 会从教师分享的课程资料中查找提示。你可以核对原文，练习同类题，查看自己的进步。</p>
+        <div class="links">
+          <a class="primary" href="https://campus-tutor.147-224-57-207.sslip.io/#library">
+            <span lang="en">Open Campus Tutor</span><span lang="zh">进入 Campus Tutor</span>
+            <svg aria-hidden="true"><use href="#out"/></svg>
+          </a>
+          <a class="secondary" href="#demo">
+            <span lang="en">Try the demo</span><span lang="zh">体验示例</span>
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+        </div>
+      </div>
+      <img class="landscape" src="campus.webp" width="1120" height="631" fetchpriority="high" alt="">
+    </section>
+
+    <section id="start" aria-label="Quick start" data-zh="快速入门">
+      <article>
+        <h2>
+          <svg aria-hidden="true" viewBox="0 0 32 32"><path d="m2 11.8 14-7 14 7-14 7zM7 14.5v8c6 4 12 4 18 0v-8M29.5 12v9m0 0-1.2 3h2.4z"/></svg>
+          <span lang="en">For students</span><span lang="zh">学生指南</span>
+        </h2>
+        <p lang="en">Join your class, get help as you work through a problem, and revisit topics you find difficult.</p>
+        <p lang="zh">加入班级，解题时按需获取提示，再根据错题安排针对性练习。</p>
+        <div class="steps">
+          <details>
+            <summary><span lang="en">Find and join a course</span><span lang="zh">查找并加入课程</span></summary>
+            <p lang="en">Sign in and open <b>Library → All courses</b>. Check the term and section, then choose <b>Request access</b>. Once your instructor approves, open the section in <b>My courses</b>.</p>
+            <p lang="zh">登录后进入 <b>Library → All courses</b>，核对学期和班级，选择 <b>Request access</b>。教师批准后，可以从 <b>My courses</b> 进入课程。</p>
+          </details>
+          <details>
+            <summary><span lang="en">Ask Tutor for a hint</span><span lang="zh">向 Tutor 请求提示</span></summary>
+            <p lang="en">Choose <b>A hint</b> beside a practice question. If you’re working on your own problem, open <b>Tutor</b> and select <b>Add your attempt</b> to show where you got stuck. Check <b>Sources</b> against the original reading.</p>
+            <p lang="zh">在练习题旁选择 <b>A hint</b>。如果想问自己的问题，可以打开 <b>Tutor</b>，选择 <b>Add your attempt</b>，写下卡住的步骤。展开 <b>Sources</b> 核对原文。</p>
+          </details>
+          <details>
+            <summary><span lang="en">Practice missed topics</span><span lang="zh">针对错题练习</span></summary>
+            <p lang="en">In <b>My progress → Mistakes</b>, pick a topic you missed. Open <b>Targeted practice</b> and try a related question. Use <b>History</b> to compare attempts.</p>
+            <p lang="zh">在 <b>My progress → Mistakes</b> 找到薄弱知识点。打开 <b>Targeted practice</b> 练习同类题，再到 <b>History</b> 对比历次作答。</p>
+          </details>
+        </div>
+      </article>
+
+      <article>
+        <h2>
+          <svg aria-hidden="true" viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="17" rx="2"/><path d="M16 2.5V5m0 17v7m-6 0 6-5 6 5M8 16l5-5 5 4 6-6m-4 0h4v4"/></svg>
+          <span lang="en">For instructors</span><span lang="zh">教师指南</span>
+        </h2>
+        <p lang="en">Manage enrollment, publish readings for each section, and decide when students see their results.</p>
+        <p lang="zh">管理选课申请，按班级发布资料，安排测验和成绩公布时间。</p>
+        <div class="steps">
+          <details>
+            <summary><span lang="en">Set up a course section</span><span lang="zh">设置教学班</span></summary>
+            <p lang="en">Use the email address your administrator invited. In <b>Library → Teaching</b>, open your section or choose <b>Create course</b> if available. Review enrollment requests in <b>Manage course → Students</b>.</p>
+            <p lang="zh">使用管理员邀请的邮箱登录。在 <b>Library → Teaching</b> 打开教学班，有建课权限时也可选择 <b>Create course</b>。在 <b>Manage course → Students</b> 审核选课申请。</p>
+          </details>
+          <details>
+            <summary><span lang="en">Publish course materials</span><span lang="zh">发布课程资料</span></summary>
+            <p lang="en">Open <b>Materials</b> and choose <b>Add material</b>. Check the sections under <b>Assign to</b> before publishing. To make a textbook available to Tutor, publish it in the <b>Textbook library</b>.</p>
+            <p lang="zh">在 <b>Materials</b> 选择 <b>Add material</b>，发布前核对 <b>Assign to</b> 下的班级。如需让 Tutor 检索教材，请在 <b>Textbook library</b> 发布教材。</p>
+          </details>
+          <details>
+            <summary><span lang="en">Run a quiz and release results</span><span lang="zh">组织测验并公布成绩</span></summary>
+            <p lang="en">Open <b>Quizzes &amp; exams</b> to review the questions and schedule the quiz. After the quiz closes, check submissions and choose <b>Release results</b> when grades are ready.</p>
+            <p lang="zh">进入 <b>Quizzes &amp; exams</b> 检查题目并安排测验时间。测验关闭后，核对提交记录，确认成绩无误再选择 <b>Release results</b>。</p>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <section id="demo" aria-labelledby="demo-title">
+      <h2 id="demo-title"><span lang="en">Tutor demo</span><span lang="zh">答疑示例</span></h2>
+      <p lang="en">Choose how much help you want. This example uses prewritten answers and sample notes.</p>
+      <p lang="zh">选择需要的帮助程度，看看 Tutor 怎样引导解题。以下回答与示例讲义均为预先编写。</p>
+      <div class="exercise">
+        <div class="problem">
+          <h3><span lang="en">Voltage divider</span><span lang="zh">电阻分压</span></h3>
+          <p lang="en">A 2 kΩ resistor and a 4 kΩ resistor are in series across a 12 V supply. What’s the voltage across the 4 kΩ resistor?</p>
+          <p lang="zh">将 2 kΩ 和 4 kΩ 的电阻串联，接到 12 V 电源上。4 kΩ 电阻两端的电压是多少？</p>
+          <svg class="circuit" viewBox="0 0 306 112" aria-hidden="true">
+            <path d="M56 40V24h49l4-8 8 16 8-16 8 16 8-16 8 16 4-8h58v9l-8 4 16 8-16 8 16 8-16 8 16 8-8 4v10H56V72"/>
+            <circle cx="56" cy="56" r="16"/><path d="M52.5 50h7M56 46.5v7M52.5 62h7"/>
+            <g class="measure"><path d="M211 24h74m-74 67h74M277 32v13m0 26v12M273 36l4-5 4 5m-8 43 4 5 4-5"/><text x="277" y="62" text-anchor="middle">?</text></g>
+            <text x="0" y="61">12 V</text><text x="129" y="54" text-anchor="middle">2 kΩ</text><text x="242" y="62" text-anchor="middle">4 kΩ</text>
+          </svg>
+        </div>
+        <div class="help">
+          <fieldset>
+            <legend class="sr-only"><span lang="en">Help level</span><span lang="zh">帮助程度</span></legend>
+            <label><input type="radio" name="level" id="hint" checked><span lang="en">A hint</span><span lang="zh">提示</span></label>
+            <label><input type="radio" name="level" id="step"><span lang="en">Next step</span><span lang="zh">下一步</span></label>
+            <label><input type="radio" name="level" id="explain"><span lang="en">Explain</span><span lang="zh">讲解</span></label>
+          </fieldset>
+          <div class="answer" aria-live="polite" aria-atomic="true">
+            <div class="hint">
+              <p lang="en">The same current flows through both resistors. Which one has the larger voltage drop? How does its resistance compare with the total?</p>
+              <p lang="zh">串联电路中，流过两个电阻的电流相同。哪个电阻两端的电压更大？它的阻值占总电阻的几分之几？</p>
+            </div>
+            <div class="step">
+              <p lang="en">Add the resistances to get 6 kΩ. The 4 kΩ resistor accounts for 4/6 of the total. Multiply that fraction by the supply voltage.</p>
+              <p lang="zh">先将两个阻值相加，得到总电阻 6 kΩ。4 kΩ 电阻占总电阻的 4/6。用这个比例乘以电源电压。</p>
+            </div>
+            <div class="explain">
+              <p lang="en">The 4 kΩ resistor gets two thirds of the supply voltage, so 12 V × 4/6 = <b>8 V</b>. The other resistor drops 4 V. Together they account for the full 12 V.</p>
+              <p lang="zh">4 kΩ 电阻分得电源电压的三分之二，即 12 V × 4/6 = <b>8 V</b>。另一个电阻分得 4 V。两者相加正好是 12 V。</p>
+            </div>
+          </div>
+          <details class="source">
+            <summary>
+              <svg aria-hidden="true"><use href="#book"/></svg>
+              <span lang="en">Circuit notes · p. 4</span><span lang="zh">电路讲义 · 第 4 页</span>
+            </summary>
+            <p lang="en">In a series circuit, the current is the same through every resistor. By Ohm’s law, each resistor’s share of the voltage equals its share of the total resistance.</p>
+            <p lang="zh">串联电路中，各电阻的电流相同。根据欧姆定律，各电阻分得的电压占总电压的比例，等于其阻值占总电阻的比例。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span lang="en">Frequently asked questions</span><span lang="zh">常见问题</span></h2>
+      <details>
+        <summary><span lang="en">Do I need an account to get started?</span><span lang="zh">开始使用前需要注册吗？</span></summary>
+        <p lang="en">You can try the demo here without signing in. For a real course, open <a href="https://campus-tutor.147-224-57-207.sslip.io/#library">Campus Tutor</a> and select <b>Create an account</b>. Verify your email, then sign in to find your section.</p>
+        <p lang="zh">本页示例无需登录。要加入实际课程，请打开 <a href="https://campus-tutor.147-224-57-207.sslip.io/#library">Campus Tutor</a>，选择 <b>Create an account</b>。验证邮箱后登录，查找所在班级。</p>
+      </details>
+      <details>
+        <summary><span lang="en">Why can’t I see my course?</span><span lang="zh">为什么看不到我的课程？</span></summary>
+        <p lang="en">Check the term and section in <b>All courses</b>. If you see <b>Awaiting approval</b>, your request is still pending. If the section is missing, ask your instructor to confirm the course code and the email on the roster.</p>
+        <p lang="zh">在 <b>All courses</b> 核对学期和班级。如果显示 <b>Awaiting approval</b>，说明申请仍在审核。找不到班级时，请联系教师确认课程编号和名单上的邮箱。</p>
+      </details>
+      <details>
+        <summary><span lang="en">Where does Tutor find its answers?</span><span lang="zh">Tutor 如何查找答案？</span></summary>
+        <p lang="en">Tutor searches the materials your instructor has made available to your section. Expand <b>Sources</b> to read the matching passages. If the evidence is missing or the explanation seems off, bring the question to your instructor.</p>
+        <p lang="zh">Tutor 检索教师为本班发布的资料。展开 <b>Sources</b> 可查看相关段落。如果找不到依据，或讲解与原文不符，请向教师核实。</p>
+      </details>
+      <details>
+        <summary><span lang="en">Can I use Tutor during an exam?</span><span lang="zh">考试期间可以使用 Tutor 吗？</span></summary>
+        <p lang="en">Tutor and targeted practice pause in a course while a formal assessment is open. During an active attempt, help also pauses in your other courses. Follow your instructor’s rules for permitted materials.</p>
+        <p lang="zh">正式测验或考试开放期间，该课程会暂停 Tutor 和针对性练习。正在作答时，其他课程的答疑也会暂停。请按教师要求使用指定资料。</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <span>Campus Tutor <span class="dot">·</span> <a href="https://github.com/WINGS-UHM">WINGS-UHM <svg aria-hidden="true"><use href="#out"/></svg></a></span>
+    <a href="#overview"><span lang="en">Back to top</span><span lang="zh">返回顶部</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>
