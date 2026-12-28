@@ -1,14 +1,14 @@
 @font-face{font-family:Newsreader;src:url(fonts/newsreader.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Newsreader;src:url(fonts/newsreader-italic.woff2) format("woff2");font-style:italic;font-display:swap}
 :root {
-  --paper: #fbfaf5;
+  --paper: #f2f6fc;
   --gold: #eda342;
   --pine: #123e35;
   --ink: #191e1c;
-  --body: #555b5a;
-  --line: #d9d9cf;
-  --rule: #e5e5db;
-  --soft: #f0f0e8;
+  --body: #50555f;
+  --line: #d4deed;
+  --rule: #dee6f0;
+  --soft: #e3ebf6;
   --teal: #086557;
   --tint: #e7f5ef;
   --ochre: #ad5a19;
@@ -71,7 +71,7 @@ header {
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
 }
-.brand, nav, .actions, .icon-link, .language button, .links, .links a, footer, footer a {
+.brand, nav, .actions, .icon-link, .language button, .links, footer, footer a {
   display: flex;
   align-items: center;
 }
@@ -158,7 +158,8 @@ footer a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
 .sample { font-size: 13px; text-align: center; margin: 14px 0 32px }
 
 /* Landing */
-.landing { background: radial-gradient(ellipse 40% 340px at 59% 340px, #63ab9210, transparent),radial-gradient(ellipse 37% 280px at 29% 340px, #f9c77311, transparent) }
+:root:not([data-theme=dark]) .landing { background:radial-gradient(ellipse 60% 420px at 85% 290px,#c5d4ec8a,transparent) }
+[data-theme=dark] .landing { background:radial-gradient(ellipse 40% 340px at 59% 340px,#63ab9210,transparent),radial-gradient(ellipse 37% 280px at 29% 340px,#f9c77311,transparent) }
 .intro { padding: clamp(32px,3.3vw,54px) 0 clamp(74px,7vw,102px) }
 #masthead {
   font: 530 clamp(76px,7vw,106px)/1.14 var(--head);
@@ -171,25 +172,175 @@ footer a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
 #masthead svg { position:absolute; left:0; bottom:-.025em; width:100%; height:.24em; color:var(--gold) }
 .hero { display: grid; grid-template-columns: 1fr .98fr; align-items: center; gap: 7.5%; margin-top: clamp(32px,3.3vw,58px) }
 .hero > *, .story > *, .screen > * { min-width: 0 }
-.welcome { padding-bottom: 18px }
+.welcome { padding-bottom: 18px; container-type:inline-size }
 .lead { font: italic 400 clamp(23px,2.05vw,30px)/1.46 var(--head); color: var(--ink); letter-spacing: -.016em; max-width: 560px }
 .lead:lang(zh) { font: 500 26px/1.55 var(--head); word-break:keep-all; overflow-wrap:anywhere }
 .inline-links { margin: 13px 0 27px; line-height: 1.95; font-size: clamp(15px,1.23vw,17px) }
 .inline-links a { color: var(--teal); border-bottom: 1px dashed color-mix(in srgb,var(--teal) 50%,transparent); padding-bottom: 3px }
 .inline-links a:hover { border-bottom-style: solid }
-.links { gap: 12px }
-.links a { font-size: 15px; font-weight: 550; gap: 10px; line-height: 1.4; padding: 12px 19px; border: 1px solid var(--line); border-radius: 10px }
-.links .primary { background: var(--ink); color: var(--paper); border-color: var(--ink); box-shadow: 0 3px 6px #2028210d }
-.primary:hover { background: var(--teal); border-color: var(--teal) }
-.secondary { background: color-mix(in srgb,var(--soft) 66%,transparent) }
-.secondary svg { width: 19px; height:19px }
-.secondary:hover { border-color: var(--body) }
-.shortcuts { display:grid; grid-template-columns:repeat(3,1fr); gap: 10px; margin-top: 26px }
-.shortcuts a { border:1px solid var(--line); border-radius: 9px; padding: 11px 13px; min-width:0 }
-.shortcuts strong { font-weight: 600; display: flex; justify-content:space-between; align-items:center; font-size:14px; line-height:1.5 }
-.shortcuts svg { width: 15px; color: var(--body) }
-.shortcuts small { font-size: 12px; color: var(--body); display:block; margin-top: 2px }
-.shortcuts a:hover { background: var(--soft); border-color: color-mix(in srgb,var(--teal) 50%,var(--line)) }
+/* From Uiverse.io by Li-Deheng - https://uiverse.io/Li-Deheng/dangerous-bulldog-28
+   MIT License, Copyright (c) Li-Deheng, Li-Deheng (李德恒)
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+   THE SOFTWARE. */
+.action-pill:focus-visible { outline-width:2px; outline-offset:4px }
+.action-pill {
+  --pill-bg:#f4f4f4;
+  --pill-muted:#d2d2d2;
+  --pill-hover:#fff;
+  --pill-online:#00da00;
+  --pill-transition:all .2s ease-out;
+  -webkit-tap-highlight-color:transparent;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font:400 16px "Helvetica Neue",sans-serif;
+  color:#000;
+  box-shadow:0 0 2.17382px rgba(0,0,0,.049),0 1.75px 6.01034px rgba(0,0,0,.07),0 3.63px 14.4706px rgba(0,0,0,.091),0 22px 48px rgba(0,0,0,.14);
+  background:var(--pill-bg);
+  border-radius:68px;
+  padding:6px 10px 6px 6px;
+  width:fit-content;
+  height:40px;
+  overflow:hidden;
+  position:relative;
+  white-space:nowrap;
+  transition:var(--pill-transition);
+}
+.action-pill:is(:hover,:focus-visible) { height:56px; padding:8px 20px 8px 8px; background-color:var(--pill-hover) }
+.action-pill:active { transform:scale(.99) }
+.pill-icon { width:30px; height:30px; flex:none; position:relative; transition:var(--pill-transition) }
+.action-pill:is(:hover,:focus-visible) .pill-icon { width:40px; height:40px }
+.contact-portrait { display:block; width:100%; height:100%; border-radius:50%; overflow:hidden; background:var(--pill-muted) }
+.contact-portrait svg { width:100%; height:100%; object-fit:cover }
+.pill-status {
+  position:absolute; width:6px; height:6px; right:1px; bottom:1px; border-radius:50%;
+  outline:2px solid var(--pill-bg); background-color:var(--pill-online);
+  transition:var(--pill-transition); animation:pill-status-pulse 2s ease-in-out infinite;
+}
+@keyframes pill-status-pulse {
+  0%,100% { background-color:var(--pill-online) }
+  33.33%,66.33% { background-color:#93e200 }
+}
+.action-pill:is(:hover,:focus-visible) .pill-status { width:10px; height:10px; outline:3px solid var(--pill-hover) }
+.pill-content { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding-left:8px; text-align:initial }
+.pill-label,.pill-title { font-weight:600 }
+.pill-title,.pill-subtitle { letter-spacing:-6px; height:0; opacity:0; transform:translateY(-20px); transition:var(--pill-transition) }
+.pill-subtitle { font-size:12px; transform:translateY(10px) }
+.pill-label { display:flex; align-items:center; transform:scaleY(1); transition:var(--pill-transition) }
+.action-pill:is(:hover,:focus-visible) :is(.pill-title,.pill-subtitle) { height:auto; letter-spacing:normal; opacity:1; transform:translateY(0) }
+.action-pill:is(:hover,:focus-visible) .pill-label { height:0; transform:scaleY(0) }
+
+.links { gap:16px; min-height:56px }
+.links .action-pill {
+  height:44px; padding-right:14px;
+  transition-property:height,background-color,transform;
+}
+.links .action-pill,.links .like-button { box-shadow:0 1px 2px #132f290f,0 2px 7px #132f2914,0 13px 26px -6px #0d393325 }
+.links .primary { width:216px; --pill-bg:#10483e; --pill-hover:#0b5e51; color:#fff }
+.links .secondary { width:132px; --pill-bg:#fff }
+.links .pill-icon { display:grid; place-items:center; border-radius:50% }
+.primary .pill-icon { background:#fffffb }
+.primary .pill-icon img { width:79% }
+.secondary .pill-icon svg { width:92%; height:92% }
+.links .pill-label { overflow:hidden }
+.links .short-name { display:none }
+.links .secondary .pill-subtitle { font-size:11px }
+.links .action-pill:is(:hover,:focus-visible) { height:56px; padding-inline:6px 10px }
+.links .action-pill:is(:hover,:focus-visible) .pill-label { width:0 }
+
+/* From Uiverse.io by simontheonlyone */
+.like-button {
+  display:flex; align-items:center; justify-content:center; position:relative;
+  font-size:6px; width:44px; height:44px; flex:none;
+  border-radius:11px; background:#fff;
+  -webkit-tap-highlight-color:transparent;
+}
+.heart-left,.heart-right {
+  width:2.4em; height:4.3em; border-radius:10em; pointer-events:none;
+  transform:rotate(var(--tilt)); box-shadow:0 0 .32em #0005;
+}
+.heart-left { --tilt:-38deg; --squeeze:-2em; background:#fc6638; margin-right:-1em; z-index:2 }
+.heart-right { --tilt:38deg; background:#c7512d; z-index:1 }
+.like-button[aria-pressed=true] { background:#ffdecf; box-shadow:inset 0 0 0 1px #e9775644,0 6px 18px #b5482440 }
+.like-button[aria-pressed=true] .heart-left { background:#f14127 }
+.like-button[aria-pressed=true] .heart-right { background:#be2d1a }
+.like-button::before,.like-button::after {
+  content:""; position:absolute; width:16.6667%; height:16.6667%; pointer-events:none;
+  border-radius:2px; background:#ff66374d; opacity:0;
+}
+.like-button::after { background:#ff862a4d }
+.like-feedback {
+  position:absolute; right:0; bottom:calc(100% + 6px); padding:4px 10px;
+  color:#252525; background:#fff; box-shadow:0 3px 16px #0002;
+  white-space:nowrap; font-size:12px; font-weight:600; line-height:1.4; border-radius:9px;
+  pointer-events:none; opacity:0; transform-origin:bottom right;
+}
+.like-button[aria-pressed=true] .unliked,.like-button[aria-pressed=false] .liked { display:none }
+.like-button.reacting .like-feedback { opacity:1 }
+@media(prefers-reduced-motion:no-preference) {
+  .like-button { transition:background-color .2s,box-shadow .2s }
+  .like-button.reacting .like-feedback { animation:like-pop .4s ease }
+  .like-button:is(:hover,:focus-visible,.reacting) :is(.heart-left,.heart-right) { animation:like-beat .45s ease }
+  .like-button:is(:hover,:focus-visible,.reacting)::before { animation:like-ripple .77s both }
+  .like-button:is(:hover,:focus-visible,.reacting)::after { animation:like-ripple .57s .2s both }
+}
+@keyframes like-beat {
+  0%,50%,100% { transform:rotate(var(--tilt)) }
+  25%,75% { transform:rotate(0); margin-right:var(--squeeze,0); box-shadow:none }
+}
+@keyframes like-ripple {
+  0% { opacity:1; transform:scale(1) }
+  35% { opacity:1; transform:scale(6) }
+  100% { opacity:0; transform:scale(6) }
+}
+@keyframes like-pop {
+  from { opacity:0; transform:translateY(30px) scale(0) }
+  80% { opacity:1; transform:translateY(-2px) scale(1.04) }
+}
+
+@container (max-width: 430px) {
+  .links { gap:10px }
+  .links .action-pill { padding-inline:6px 10px; font-size:14px }
+  .links .primary { width:192px }
+  .links .secondary { width:126px }
+  .links .pill-subtitle { font-size:11px }
+  .links .action-pill:is(:hover,:focus-visible) .pill-icon { width:36px; height:36px }
+}
+@container (max-width: 385px) {
+  .links { gap:8px }
+  .links .action-pill { padding:5px 9px 5px 5px; font-size:13px }
+  .links .primary { width:174px }
+  .links .secondary { width:106px }
+  .links .pill-content { padding-left:5px }
+  .links .secondary .pill-subtitle { font-size:9px }
+  .links .secondary:is(:hover,:focus-visible) .pill-icon { width:32px; height:32px }
+}
+@container (max-width: 331px) {
+  .links { gap:6px }
+  .links .primary { width:132px }
+  .links .secondary { width:100px }
+  .links .full-name { display:none }
+  .links .short-name { display:inline }
+  .links .primary .pill-subtitle { font-size:9px }
+  .links .action-pill:is(:hover,:focus-visible) { padding-inline:4px; font-size:12px }
+  .links .action-pill:is(:hover,:focus-visible) .pill-icon { width:28px; height:28px }
+}
 .card-tools { position:relative; display:flex; align-items:center; justify-content:center; gap: 25px; padding-top: 21px; color:var(--body); font-size: 13px }
 .card-tools button,.card-tools a { display: inline-flex; gap:6px; align-items:center; padding: 4px }
 .card-tools svg { width:16px; height:16px }
@@ -204,6 +355,7 @@ footer a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
 .visual { display: grid; place-items:center }
 .visual, .showcase { position:relative }
 .visual::before,.showcase::before { content:""; position:absolute; inset: 0; pointer-events:none; background:radial-gradient(ellipse at center,#6fa58c26,transparent 71%); transform: scale(1.15,1.36); z-index:-1 }
+:root:not([data-theme=dark]) .showcase::before { display:none }
 #grades .visual::before { background:radial-gradient(ellipse at center,#a18eca25,transparent 72%) }
 .expand:has(img) { position:relative; display:block; overflow:hidden; border-radius:14px; box-shadow:0 17px 40px -13px #1b38322e, 0 2px 8px #292e2a0a,0 0 0 1px #646f7126; cursor:zoom-in }
 .expand img { width:100% }
@@ -328,78 +480,11 @@ footer a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
 /* Contribute */
 .contribute main { max-width:1060px }
 .contrib-lead { display:grid; grid-template-columns:1.6fr 1fr; align-items:center; gap:7%; margin:76px auto 48px }
-/* From Uiverse.io by Li-Deheng - https://uiverse.io/Li-Deheng/dangerous-bulldog-28
-   MIT License, Copyright (c) Li-Deheng, Li-Deheng (李德恒)
-
-   Permission is hereby granted, free of charge, to any person obtaining a copy
-   of this software and associated documentation files (the "Software"), to deal
-   in the Software without restriction, including without limitation the rights
-   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-   copies of the Software, and to permit persons to whom the Software is
-   furnished to do so, subject to the following conditions:
-
-   The above copyright notice and this permission notice shall be included in
-   all copies or substantial portions of the Software.
-
-   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-   THE SOFTWARE. */
 .contact-slot { display:flex; align-items:center; height:56px; margin-top:16px }
 #contact-fallback { margin-top:20px }
-.contact-button:focus-visible { outline-width:2px; outline-offset:4px }
-.contact-button {
-  --contact-bg:#f4f4f4;
-  --contact-muted:#d2d2d2;
-  --contact-hover:#fff;
-  --contact-online:#00da00;
-  --contact-transition:all .2s ease-out;
-  -webkit-tap-highlight-color:transparent;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  font:400 16px "Helvetica Neue",sans-serif;
-  color:#000;
-  box-shadow:0 0 2.17382px rgba(0,0,0,.049),0 1.75px 6.01034px rgba(0,0,0,.07),0 3.63px 14.4706px rgba(0,0,0,.091),0 22px 48px rgba(0,0,0,.14);
-  background:var(--contact-bg);
-  border-radius:68px;
-  padding:6px 10px 6px 6px;
-  width:fit-content;
-  height:40px;
-  overflow:hidden;
-  position:relative;
-  white-space:nowrap;
-  transition:var(--contact-transition);
-}
-.contact-button:is(:hover,:focus-visible) { height:56px; padding:8px 20px 8px 8px; background-color:var(--contact-hover) }
-.contact-button:active { transform:scale(.99) }
-.contact-avatar { width:30px; height:30px; flex:none; position:relative; transition:var(--contact-transition) }
-.contact-button:is(:hover,:focus-visible) .contact-avatar { width:40px; height:40px }
-.contact-portrait { display:block; width:100%; height:100%; border-radius:50%; overflow:hidden; background:var(--contact-muted) }
-.contact-portrait svg { width:100%; height:100%; object-fit:cover }
-.contact-status {
-  position:absolute; width:6px; height:6px; right:1px; bottom:1px; border-radius:50%;
-  outline:2px solid var(--contact-bg); background-color:var(--contact-online);
-  transition:var(--contact-transition); animation:contact-status-pulse 2s ease-in-out infinite;
-}
-@keyframes contact-status-pulse {
-  0%,100% { background-color:var(--contact-online) }
-  33.33%,66.33% { background-color:#93e200 }
-}
-.contact-button:is(:hover,:focus-visible) .contact-status { width:10px; height:10px; outline:3px solid var(--contact-hover) }
-.contact-content { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding-left:8px; text-align:initial }
-.contact-label,.contact-name { font-weight:600 }
-.contact-name,.contact-handle { letter-spacing:-6px; height:0; opacity:0; transform:translateY(-20px); transition:var(--contact-transition) }
-.contact-handle { font-size:12px; transform:translateY(10px) }
-.contact-label { display:flex; align-items:center; transform:scaleY(1); transition:var(--contact-transition) }
-.contact-button:is(:hover,:focus-visible) :is(.contact-name,.contact-handle) { height:auto; letter-spacing:normal; opacity:1; transform:translateY(0) }
-.contact-button:is(:hover,:focus-visible) .contact-label { height:0; transform:scaleY(0) }
 .contact-count {
   display:flex; justify-content:center; align-items:center; margin-left:8px;
-  font-size:12px; width:16px; height:16px; background:var(--contact-muted); border-radius:20px;
+  font-size:12px; width:16px; height:16px; background:var(--pill-muted); border-radius:20px;
 }
 
 #contact-panel {
@@ -429,10 +514,6 @@ footer a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
   nav { justify-self:center; gap:0 }
   nav a { padding-inline:10px }
   .hero { gap:5%; grid-template-columns:1.02fr 1fr }
-  .shortcuts { gap:6px }
-  .shortcuts a { padding:10px 8px }
-  .shortcuts small { font-size:11px }
-  .shortcuts strong { font-size:13px }
   .story { gap:7% }
   .quick-start main { grid-template-columns:minmax(212px,24%) minmax(0,1fr); width:92%; gap:6% }
   .outline { display:none }
@@ -446,10 +527,6 @@ footer a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
   .brand { font-size:22px }
   .brand img { width:31px }
   .hero { grid-template-columns:1fr 1fr }
-  .links a { padding:10px 12px; font-size:14px; gap:7px }
-  .shortcuts small{display:none}
-  .shortcuts a { padding:8px }
-  .shortcuts svg { width:12px }
   .inline-links { line-height:1.8; margin:11px 0 20px }
   .story-text p,.screen-copy p { font-size:16px }
   .story h2 { font-size:33px }
@@ -476,9 +553,8 @@ footer a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
   .welcome { padding:0; text-align:center }
   .lead { font-size:clamp(21px,5.7vw,25px); line-height:1.4; text-wrap:balance }
   .lead:lang(zh) { font-size:21px }
-  .inline-links { font-size:15px; text-wrap:balance; margin-block:11px 18px }
-  .links { justify-content:center; gap:10px }
-  .shortcuts { display:none }
+  .inline-links { font-size:15px; text-wrap:balance; margin-block:11px 24px }
+  .links { justify-content:center }
   .showcase { width:96%; align-self:center; margin-top:10px }
   .hero-card { --rest:-4deg; --r:10px }
   .card-tools { padding-top:16px }
@@ -535,20 +611,18 @@ footer a:hover,.card-tools :is(button,a):hover { color: var(--teal) }
 @media(max-width:375px) {
   #language-trigger span { display:none }
   nav a { font-size:12px; padding:6px 5px }
-  .links a { padding:10px; font-size:13px }
   footer { font-size:12px }
   .dot { margin-inline:2px }
 }
 @media(hover:none) { .zoom { opacity:1; height:28px; width:28px; bottom:8px; right:8px; font-size:12px } }
 @media(prefers-reduced-motion:no-preference) {
   html:has(.landing) { scroll-behavior:smooth }
-  .links a,.shortcuts a,.zoom,.text-link svg { transition:all .2s }
-  .shortcuts a:hover { transform:translateY(-2px) }
+  .zoom,.text-link svg { transition:all .2s }
   .text-link:hover svg { transform:translateX(3px) }
 }
 @media(prefers-reduced-motion:reduce) {
-  .contact-button { --contact-transition:none }
-  .contact-status { animation:none }
+  .action-pill { --pill-transition:none }
+  .pill-status { animation:none }
   .turn,.tilt,.face::after,.face::before { transition:none }
   .foil .face::after,.foil .face::before { display:none; animation:none }
   .foil { --rest:0deg; --rx:0deg }

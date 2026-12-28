@@ -16,7 +16,7 @@ function labelTheme() {
     : (dark ? 'Switch to light mode' : 'Switch to dark mode')
   theme.title = label
   theme.setAttribute('aria-label', label)
-  document.querySelector('[name=theme-color]').content = dark ? '#121917' : '#fbfaf5'
+  document.querySelector('[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--paper').trim()
 }
 
 function setLanguage(lang) {
@@ -96,6 +96,23 @@ const viewer = $('#viewer')
 const enlarged = viewer.querySelector('img')
 const hero = $('.hero-card')
 const caption = $('.card-tools a')
+
+const like = $('.like-button')
+if (like) {
+  let feedbackTimer
+  try {
+    like.setAttribute('aria-pressed', String(localStorage.getItem('ct-site-liked') === 'true'))
+  } catch {}
+  like.hidden = false
+  like.addEventListener('click', () => {
+    const liked = like.getAttribute('aria-pressed') !== 'true'
+    like.setAttribute('aria-pressed', String(liked))
+    remember('liked', liked)
+    like.classList.add('reacting')
+    clearTimeout(feedbackTimer)
+    feedbackTimer = setTimeout(() => like.classList.remove('reacting'), 1400)
+  })
+}
 
 for (const link of all('a.expand')) {
   link.addEventListener('click', event => {
